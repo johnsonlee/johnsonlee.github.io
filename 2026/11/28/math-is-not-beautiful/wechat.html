@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://johnsonlee.io/2026/11/28/math-is-not-beautiful/">
+  <title>数学一点也不美 | WeChat</title>
+</head>
+<body style="margin:0;padding:0;background:#f6f7f9;font-family:'mp-quote','PingFang SC',system-ui,-apple-system,BlinkMacSystemFont,'Helvetica Neue','Hiragino Sans GB','Microsoft YaHei UI','Microsoft YaHei',Arial,sans-serif;">
+  <main style="box-sizing:border-box;text-align:justify;max-width:677px;margin:0 auto;padding:28px 16px 42px;background:#ffffff;font-family:'mp-quote','PingFang SC',system-ui,-apple-system,BlinkMacSystemFont,'Helvetica Neue','Hiragino Sans GB','Microsoft YaHei UI','Microsoft YaHei',Arial,sans-serif;">
+    <h1 style="margin:0 0 12px;text-align:left;font-size:26px;line-height:1.35;font-weight:700;color:#111827;letter-spacing:0;">数学一点也不美</h1>
+    <p style="margin:0 0 28px;text-align:left;font-size:14px;line-height:1.6;color:#6b7280;">2026-11-28 · Johnson Lee · Independent Thinking</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">最近在给儿子整理数学知识图谱，从小学到高中，把每个知识点接到它所依赖的东西上。整理到除法，“除数不能为 0”这个条件让我停了下来。写程序这么多年，我当然知道要检查这个条件。这次追究它的来由时，我首先想到的是，除以 0，会不会是数学的一个 bug？</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">一门以严密著称的学科，为什么连最基础的四则运算都要留下一个特例？这个限制到底来自哪里，学术上又有没有人研究过怎样让除以 0 也有意义？</p>
+
+
+<h2 id="除数要包括-0，就保不住原来的算术规则" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">1.  除数要包括 0，就保不住原来的算术规则</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">除法是乘法的逆运算。下图左侧，1 乘以 2 得到 2；从结果 2 沿箭头往回找，就能找到输入 1，这对应 2 ÷ 2 = 1。对任意实数，乘以 2 后都能这样找回原数。图右侧换成乘以 0，所有输入都得到 0。仅凭结果 0，就无法确定原来的输入。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;"><img src="https://johnsonlee.io/images/math-is-not-beautiful/zero.svg" alt="乘 2 时从输出可以找回输入，乘 0 时所有箭头都指向 0" style="display:block;max-width:100%;height:auto;margin:24px auto;border-radius:6px;"></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">乘零的箭头都指向 0，倒着找输入时就会遇到两种情况。算 <code style="margin:0 2px;padding:2px 5px;border-radius:4px;background:#f3f4f6;color:#be123c;font-family:SFMono-Regular,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;font-size:0.92em;">1/0</code>，得找哪个数乘 0 能到 1，一条路都没有。算 <code style="margin:0 2px;padding:2px 5px;border-radius:4px;background:#f3f4f6;color:#be123c;font-family:SFMono-Regular,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;font-size:0.92em;">0/0</code>，路倒是有，原来哪个数都行。一个没有解，一个没有唯一解。<strong style="font-weight:700;color:#111827;">除法需要给出一个确定的数，这两种情形都做不到。</strong></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">也可以硬给 <code style="margin:0 2px;padding:2px 5px;border-radius:4px;background:#f3f4f6;color:#be123c;font-family:SFMono-Regular,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;font-size:0.92em;">1/0</code> 起个名字，叫它 k。麻烦出在下一步，若仍按通常的除法规则把分母乘回去，得到 k × 0 = 1。可分配律给出 k × 0 = k × (0 + 0) = k × 0 + k × 0，两边同时减去 k × 0，就只剩 k × 0 = 0。要让两行算式同时成立，得接受 1 = 0。再拿任意数乘这个等式，所有数都相等了。只要除法仍要求“把乘法倒过来”，0 就只能排除在外。要给除以 0 一个结果，就得改规则。</p>
+<h3 id="给除以-0-一个结果，限制就转移到别处" style="margin:28px 0 14px;text-align:left;font-size:18px;line-height:1.5;font-weight:700;color:#111827;">1.1.  给除以 0 一个结果，限制就转移到别处</h3><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">有人把这个问题写成了论文。Bergstra、Hirshfeld 和 Tucker 研究过一种叫 meadow 的代数结构，给每个元素都配上倒数，包括 0。在他们选的两条逆运算公理下，可以推出 0 的倒数等于 0。把这个约定用在有理数上，1/0 就等于 0。现在每个除法算式都有值了，可要约掉分母，照样得问它是不是 0。“不能为 0”这个条件仍然存在，只是约束的对象变成了分母能否约掉。<a href="https://arxiv.org/abs/0901.0823" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">关于 meadow 和除法的原论文</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">另一个办法是给无穷远安排一个位置，这需要先引入复数。实数的平方不会是 −1，于是另引入一个满足 i² = −1 的元素 i，把 x + iy 这样的数称为复数，其中 x 和 y 都是实数。把实数轴横着放，再加一条表示虚部的纵轴，x + iy 就对应平面上的点 (x, y)。这就是复平面。取倒数会把点移到新的位置，例如 1/2 变成 2，1/4 变成 4。一般地，非零复数到原点的距离为 r，它的倒数到原点的距离就是 1/r。因此，原来的点越靠近 0，倒数对应的点就越远离 0。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;"><img src="https://johnsonlee.io/images/math-is-not-beautiful/complex-reciprocal.svg" alt="复平面用横轴表示实部、纵轴表示虚部；正实轴上 1/2 和 1/4 的倒数分别位于 2 和 4" style="display:block;max-width:100%;height:auto;margin:24px auto;border-radius:6px;"></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">为了表示这些越走越远的点，可以让一个球的南极接触复平面的原点。从北极向平面上的任意一点连线，直线与球面的另一个交点，就是这个平面点在球面上的对应位置。原点对应南极。平面上的点越远，连线就越接近水平，球面上的交点也越靠近北极。朝任何方向走远，结果都一样。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;"><img src="https://johnsonlee.io/images/math-is-not-beautiful/riemann-sphere.svg" alt="黎曼球面的侧视图；平面上的点离原点越远，对应的球面点越靠近北极" style="display:block;max-width:100%;height:auto;margin:24px auto;border-radius:6px;"></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">所有有限的复数都有了位置，唯独北极还空着。把北极记作 ∞，就得到黎曼球面。在这个空间里，取倒数可以连续地扩展到 0 和 ∞，规定它们互相对应。这样就能表达“趋近 0 时，倒数趋向无穷远”这件事。但给无穷远安排一个位置，并不意味着可以照搬普通算术的所有规则，∞ − ∞ 依然没有定义。<a href="https://complexanalysis.org/web/sec_reciprocal-transformation.html" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">复分析教材中的倒数映射</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">计算机处理除零，还要考虑计算能否继续。IEEE 754 浮点运算在默认异常处理下，让 <code style="margin:0 2px;padding:2px 5px;border-radius:4px;background:#f3f4f6;color:#be123c;font-family:SFMono-Regular,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;font-size:0.92em;">1.0 / +0.0</code> 返回正无穷，让 <code style="margin:0 2px;padding:2px 5px;border-radius:4px;background:#f3f4f6;color:#be123c;font-family:SFMono-Regular,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;font-size:0.92em;">0.0 / 0.0</code> 返回 NaN，后续计算还能继续。NaN 连跟自己做数值相等比较都返回假。Lean 的数学库给实数除法选了另一个返回值，规定任何 x 除以 0 都等于 0。这样写下 x / y 时无需附证明，等到要证明 (x / y) × y = x，才需要 y ≠ 0 这个条件。各个系统可以这样处理除零，乘以 0 丢失的输入信息却没有恢复。<a href="https://docs.oracle.com/cd/E19422-01/819-3693/ncg_handle.html" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">浮点异常的默认结果</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Defs.html" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">Mathlib 的域定义</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">这些方案都有各自的用处，但没有一种能同时保住“所有数都能除”和原来的全部算术规律。给除零一个值，条件就得加在别的地方。起初只觉得 0 是个碍眼的例外，追究下来，连“除法应该满足什么”都需要选择。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">刚才的证明还用了展开括号、两边减去同一个数。这些规则又是从哪来的？我想从最简单的 1 + 1 = 2 开始，把加法的来由弄清楚。</p>
+<h2 id="追问-1-1-2，最后追到了人为的定义" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">2.  追问 1 + 1 = 2，最后追到了人为的定义</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">先从通常的自然数序列 0、1、2、3……出发，用 S 表示“下一个”，也叫后继。于是 1 是 S(0)，2 是 S(1)。加法的递归定义写成下面两条规则。</p>
+<pre style="margin:22px 0;text-align:left;padding:14px 16px;background:#f6f8fa;border:1px solid #e5e7eb;border-radius:6px;white-space:pre-wrap;word-break:break-word;line-height:1.65;font-size:14px;color:#111827;overflow-x:auto;"><code style="font-family:SFMono-Regular,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;font-size:14px;line-height:1.65;color:#111827;background:transparent;">a + 0    = a
+a + S(b) = S(a + b)</code></pre>
+
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">用它们推导，便有 1 + 1 = 1 + S(0) = S(1 + 0) = S(1) = 2。计算只有一行。可第二条规则右边已经出现了加号，加法还没定义完，就用上了加法。要接受这样的递归定义，得先证明满足这两条规则的运算存在，而且任何两个满足规则的运算都会给出相同的结果。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">可以暂时不用加号来描述这个构造。固定一个自然数 a，给自然数的每个位置填一个值。起点填 a，下一个位置填 S(a)，再下一个填 S(S(a))。填的时候只用了一个已经会做的动作：取后继。假设有两个函数都满足这个约定，它们在起点的值相同。若在某个位置的值相同，取后继后仍然相同。由归纳可知，它们在所有位置的值都相同，这就证明了唯一性。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">至于这样一张无限的表能不能作为一个函数存在，戴德金的做法是先在每一段有限的开头上构造它，再证明后一段总和前一段接得上。这些相容的结果合起来，就给出了整张表。把这张表在位置 b 上的值记作 a + b，就定义了与固定数 a 相加的运算。对每个 a 都作同样的构造，便得到了自然数加法。<a href="https://sgslogic.net/t20/courses/math140/dedekind-book.pdf" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">戴德金《数是什么，数应当是什么？》第 125、126 条</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">构造加法之前，自然数及其后继关系必须已经给定。戴德金把自然数的基础归结为一个集合、一个起点和一个后继映射。用这里从 0 起算的记法，可以把三者写成 (N, 0, S)，他的原书则从 1 起算。光列出三样东西还不够：后继不能把不同位置合并，起点不能是谁的后继，从起点沿着 S 生成的链还得占满 N。最后一条排除了从起点无法到达的额外元素。在这些条件下，得到的结构在同构意义下唯一，即不同模型的元素可以一一对应，并保持起点和后继关系。纸上的 0、1、2、3，则是这些位置的名字。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">既然 1、2、3……这些符号只是助记符，也是人为定义的，那我能不能把 1、3、5……定义为自然数序列？</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">可以。沿用前面从 0 开始的表述，把新序列的起点记作 1，规定 1 的后继是 3，3 的后继是 5，依此类推。每个元素都有后继，不同元素的后继不同，起点 1 不会成为任何元素的后继，而且从 1 出发可以遍历整个序列。这套定义满足同样的结构要求。</p>
+<table style="width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;line-height:1.6;color:#1f2937;">
+<thead>
+<tr>
+<th style="border:1px solid #d1d5db;background:#f9fafb;padding:8px 10px;font-weight:700;text-align:left;">序列中的位置</th>
+<th style="border:1px solid #d1d5db;background:#f9fafb;padding:8px 10px;font-weight:700;text-align:left;">起点</th>
+<th style="border:1px solid #d1d5db;background:#f9fafb;padding:8px 10px;font-weight:700;text-align:left;">第一次取后继</th>
+<th style="border:1px solid #d1d5db;background:#f9fafb;padding:8px 10px;font-weight:700;text-align:left;">第二次取后继</th>
+<th style="border:1px solid #d1d5db;background:#f9fafb;padding:8px 10px;font-weight:700;text-align:left;">第三次取后继</th>
+</tr>
+</thead>
+<tbody><tr>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">通常使用的符号</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">0</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">1</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">2</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">3</td>
+</tr>
+<tr>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">重新定义的符号</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">1</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">3</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">5</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">7</td>
+</tr>
+</tbody></table>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">加法也要根据新的起点和后继来定义。用 ⊕ 表示这套加法，起点 1 就承担原来 0 的作用，因此 a ⊕ 1 = a。3 是起点的后继，所以 a ⊕ 3 就是 a 的后继。于是 3 ⊕ 3 = 5，对应通常写法中的 1 + 1 = 2。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">这里的 1、3、5 使用的是新定义赋予的含义。如果同时保留它们作为普通整数的含义，就得明确区分两种运算。在普通整数运算下，新加法可以写成 a ⊕ b = a + b − 1。<strong style="font-weight:700;color:#111827;">自然数的结构要求，并没有规定必须用 0、1、2、3 这组符号来表示它。</strong></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">加法可以严密地构造出来，代价是先接受自然数的结构及相应的基础。再把自然数放进集合论，还可以继续追问集合论的公理。往下追一层，就多一组证明需要依赖的前提。<strong style="font-weight:700;color:#111827;">我想找一个不用先接受什么就能成立的起点，结果连 1 + 1 = 2 都要带着前提来读。</strong></p>
+<h2 id="公理还得照着已有的算术来选" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">3.  公理还得照着已有的算术来选</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">规定一个起点和一种后继关系，再要求它们满足上面的条件，就能描述自然数的结构。这些条件就是推导所依赖的公理。可算术在历史上的发展顺序恰好倒过来。先有计数和计算，隔了很久，才有为它们寻找基础的工作。</p>
+<table style="width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;line-height:1.6;color:#1f2937;">
+<thead>
+<tr>
+<th style="border:1px solid #d1d5db;background:#f9fafb;padding:8px 10px;font-weight:700;text-align:left;">时间</th>
+<th style="border:1px solid #d1d5db;background:#f9fafb;padding:8px 10px;font-weight:700;text-align:left;">已经在做什么</th>
+<th style="border:1px solid #d1d5db;background:#f9fafb;padding:8px 10px;font-weight:700;text-align:left;">后来需要补上的东西</th>
+</tr>
+</thead>
+<tbody><tr>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">公元前第二千纪</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">巴比伦、埃及的数学文献中已有计算表、分数和面积问题。<a href="https://cdli.earth/artifacts/493017" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">古巴比伦乘法表泥板</a></td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">这些计算远早于现代自然数公理</td>
+</tr>
+<tr>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">约公元前 300 年</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">欧几里得《几何原本》用定义、公设和共同概念组织证明，内容包括几何与数论</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">当时已经有公理化的论证方式，自然数的现代基础仍是更晚的问题</td>
+</tr>
+<tr>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">16 世纪</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">复数进入代数方程的计算。<a href="https://old.maa.org/node/2071663" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">邦贝利《代数学》书页</a></td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">复数的解释与严格构造继续发展</td>
+</tr>
+<tr>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">17 世纪</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">牛顿、莱布尼茨发展微积分。<a href="https://old.maa.org/press/periodicals/convergence/mathematical-treasure-leibnizs-papers-on-calculus-differential-calculus" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">莱布尼茨 1684 年的微分学论文</a></td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">极限与实数的现代基础主要在 19 世纪建立</td>
+</tr>
+<tr>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">19 世纪</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">分析趋向严格化，代数开始系统研究运算满足的规则</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">运算适用的对象和条件被明确区分</td>
+</tr>
+<tr>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">1888 至 1889 年</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">戴德金与皮亚诺先后发表关于自然数基础的工作</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">早已熟练使用的算术有了现代形式的基础描述</td>
+</tr>
+<tr>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">1908 年及此后</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">策梅洛提出集合论公理，1922 年前后又有弗兰克尔、斯科伦等人的改进</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">后来形成 ZF 及加入选择公理的 ZFC，成为广泛使用的数学基础</td>
+</tr>
+</tbody></table>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">古埃及的莱因德纸草保存了分数、乘除和面积计算；《几何原本》第七至九卷则讨论数论。从古代计算文献到 1889 年的自然数公理，中间隔着几千年。<a href="https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum_2.pdf" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">大英博物馆的莱因德纸草说明</a> · <a href="https://aleph0.clarku.edu/~djoyce/elements/bookVII/bookVII.html" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">《几何原本》第七卷</a> · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Zermelo/" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">策梅洛公理及后续发展</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">交换律、分配律所描述的规律，也远早于这些名称。《几何原本》第七卷第十六命题已经证明，在该书讨论的正整数范围内，调换两因子的次序不改变乘积。到了 1814 年，Servois 在研究算子时使用了“交换”“分配”这些术语。十九世纪的变化，是把运算规律进一步抽出来，研究哪些对象和运算满足它们。<a href="https://mathcs.clarku.edu/~djoyce%20/java/elements/bookVII/propVII16.html" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">《几何原本》第七卷第十六命题</a> · <a href="https://www.numdam.org/item/AMPA_1814-1815__5__93_0.pdf" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">Servois 的 1814 年论文</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;"><strong style="font-weight:700;color:#111827;">计数和四则运算，比它们自己的现代公理早了几千年。</strong> 所以寻找算术基础的人，手里早已有大量必须解释的结果。新提出的前提能不能把这些结果重新推出来，本来就是判断它们是否合适的重要依据。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">罗素在 1907 年讨论数学基础时，特意拿 2 + 2 = 4 举例。从逻辑上，少数前提可以推出这个等式。但要问凭什么接受这些前提，方向就倒过来了：我们本来就有理由相信这个等式，能把它和别的熟悉结果一并推出，是接受前提的理由之一。写程序的人都知道，一个测试通过不能证明整个实现正确，可连这个测试都过不了，就该先问自己实现的究竟是哪种加法。<a href="https://russell.humanities.mcmaster.ca/our-work/collected-papers/volumes-of-the-collected-papers/" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">罗素的《发现数学前提的回溯方法》，文集第五卷</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">1 + 1 = 2 也是如此。<strong style="font-weight:700;color:#111827;">在证明里，1 + 1 = 2 是结论。在挑选公理的时候，它是验收用例。</strong> 皮亚诺把算术写成公理以前，人已经算了几千年账。从公理推出算术的逻辑顺序，与人类先学会计算、再整理基础的历史顺序，恰好相反。<a href="https://books.google.com/books?id=z80GAAAAYAAJ" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">皮亚诺 1889 年的《算术原理》</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">微积分的基础也经历过这样的补建。1858 年，戴德金在苏黎世第一次讲微积分，要说明一个有上界、一直递增的量为什么有极限，讲到这里还得求助于一条直线的几何直观。他对这种依赖几何直观的证明并不满意。要凭算术把这堂课讲完，就得说清楚实数轴为什么没有洞。他后来用有理数的分割给出了构造。从有理数构造实数，正是在为已经使用的分析方法补上基础。<a href="https://sgslogic.net/t20/courses/math140/dedekind-book.pdf" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">戴德金《连续性与无理数》序言</a></p>
+<table style="width:100%;border-collapse:collapse;margin:22px 0;font-size:14px;line-height:1.6;color:#1f2937;">
+<thead>
+<tr>
+<th style="border:1px solid #d1d5db;background:#f9fafb;padding:8px 10px;font-weight:700;text-align:left;">观察角度</th>
+<th style="border:1px solid #d1d5db;background:#f9fafb;padding:8px 10px;font-weight:700;text-align:left;">顺序</th>
+</tr>
+</thead>
+<tbody><tr>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">上述算术与分析的历史</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">先计算和使用 → 总结规律、发展证明 → 回头整理定义和基础</td>
+</tr>
+<tr>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">公理化教材的组织方式</td>
+<td style="border:1px solid #d1d5db;padding:8px 10px;text-align:left;">先交代公理和基本概念 → 给出定义 → 推导定理 → 展示应用</td>
+</tr>
+</tbody></table>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">各个分支的证明、定义和公理也会交错发展，表里概括的是前面这些案例共同呈现的方向。<strong style="font-weight:700;color:#111827;">教材把后来整理出来的基础放在开头，再从那里往下推。</strong> 按这条逻辑顺序读下去，很容易以为数学当初也是这样长出来的。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">熟悉的结果早就在那里，后来才找到能把它们组织起来的前提。课本省略了寻找、试用和修改的过程，留下从几条前提推到结论的整齐路线。知道这个先后顺序以后，我更难觉得数学原本就这么整齐。</p>
+<h2 id="数系越扩越大，“数”本身却没有统一判据" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">4.  数系越扩越大，“数”本身却没有统一判据</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">按教材的包含关系看下去，数系扩展很像维护代码。自然数容纳不了 2 − 5，于是引入负数；整数容纳不了 1 ÷ 2，于是引入分数。这样的学习顺序很容易留下一个印象，数学一直在给已有定义打补丁。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;"><img src="https://johnsonlee.io/images/math-is-not-beautiful/families.svg" alt="自然数、整数、有理数和实数层层相套，各层标出新包含的例子" style="display:block;max-width:100%;height:auto;margin:24px auto;border-radius:6px;"></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">这张图容易让人觉得，每遇到一道做不了的题，就必须向外扩一层。可自然数里算不了 2 − 5，也可以把这道题留在减法的适用范围之外，就像普通除法排除 0 一样。还可以规定，不够减就返回 0。这样每次都有结果，但 2 减 5 得到 0，再加 5 就回不到 2。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">如果坚持每道减法都要有答案，而且减去一个数后再加回来必须得到原数，那么 2 − 5 的结果就得满足 x + 5 = 2。自然数里找不到这样的 x，引入负数后，−3 满足了要求。<strong style="font-weight:700;color:#111827;">扩展数系之前，先要决定哪些运算规律必须保留。</strong></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">选择了扩展，还得证明原有对象的运算关系在新系统里仍然成立。从自然数到整数、再到有理数，每一步都有构造工作要做。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">例如，用自然数对表示差，(2, 5) 和 (7, 10) 都代表 −3，构造整数时就得把这样的数对视为同一个对象。原有自然数 n 可以用 (n, 0) 表示，数对相加按两项分别相加定义。这样 (2, 0) + (3, 0) = (5, 0)，便保留了原来的 2 + 3 = 5。再用整数对构造分数，1/2 和 2/4 也必须代表同一个数。分母要排除 0，交叉相乘相等的整数对则归为一类。每往外画一圈，都得先规定哪些不同的写法表示同一个对象。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">轮到实数，还要问“什么叫越来越近”。从 1.4² &lt; 2 &lt; 1.5² 开始，不断细分区间，找到平方小于 2 的下界和平方大于 2 的上界。区间可以任意缩小，却没有有理数的平方恰好等于 2。要容纳这个缺口，可以用有理数序列构造新的对象。如果一列数越往后，任意两项的距离都能小于事先指定的任意正数，就称它为柯西序列。把对应项之差趋向 0 的两列序列归为同一类，再定义这些类之间的运算，就能构造出实数。整个过程已经采用了一种距离，即两数之差的绝对值。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">距离也可以按另一种需要来定义。比如，比较两个整数除以 3、9、27 乃至更高的 3 的幂时，余数能在多少层上相同。这回 81 比 3 更像 0。3 和 0 除以 3 余数相同，除以 9 就露馅。81 和 0 一直到除以 81 都分不出来。按这把尺，非零整数里每多一个因子 3，到 0 的距离就缩为原来的三分之一。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;"><img src="https://johnsonlee.io/images/math-is-not-beautiful/distance.svg" alt="同一列 3 的幂在通常距离下远离 0，在 3 进距离下趋向 0" style="display:block;max-width:100%;height:auto;margin:24px auto;border-radius:6px;"></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">于是 3、9、27、81……在通常的数轴上一路跑远，在 3 进距离下却一步步走向 0。这把尺也能量有理数。用这把尺定义柯西序列，再按同样的完备化过程构造，得到的就是 3 进数。前面把自然数序列写成 1、3、5……，保留了原有的后继和运算关系。这里连哪一串数趋向 0 都变了。补全得到什么数系，取决于事先采用什么距离。<a href="https://www.math.utoronto.ca/~ila/ANTBook.pdf" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">有理数的完备化与 p 进数</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">那张套框图的最外层是实数，虚数单位 i 就在框外。还可以继续画一层复数，却仍然容纳不了四元数。四元数是在实数之外再引入 i、j、k 三个单位所构造的数系，连乘法交换律都放弃了，其中 ij = k，而 ji = −k。自然数、有理数、四元数，各有明确定义。把它们一概称为“数”的这个习惯，却没有给我一个通用判据，拿来就能决定任意一种新造的对象算不算数。<strong style="font-weight:700;color:#111827;">这张图能告诉儿子 1/2 属于哪几层。它回答不了“所有的数有哪些”。</strong></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">从除零追到数系扩展，运算的适用范围、要保留的性质，甚至“越来越近”的含义，都需要选择。每种选择都有理由，也都得单独解释。前提越来越多，范围不断调整，这套体系很难再让我觉得天然完整、匀称。</p>
+<h2 id="连欧拉公式的简洁，也有约定的成分" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">5.  连欧拉公式的简洁，也有约定的成分</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">复数扩展了数的范围，也带来了经常被用来赞美数学之美的欧拉恒等式，e<sup>iπ</sup> + 1 = 0。自然对数的底数 e、虚数单位 i、圆周率 π，再加上 1 和 0，五个常数出现在同一个等式里。这五个常数能写在一起，又有多少取决于定义时的选择？</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">在复平面上，乘 i 会把一个朝右的箭头转到正上方，再乘一次就指向左边，因为 i² = −1。对任意位置 z = x + iy 也一样，乘开得到 −y + ix，坐标 (x, y) 变成 (−y, x)，正好逆时针转九十度。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">让一个点从 1 出发，规定它每一刻的速度等于当前位置乘 i。点走到 1，速度朝上。走到 i，速度就朝左。速度始终与半径垂直，点就沿圆走。速度的长度又等于半径，在这个单位圆上，每走一个时间单位恰好走一个单位的弧长。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;"><img src="https://johnsonlee.io/images/math-is-not-beautiful/rotation.svg" alt="单位圆上位置向量乘 i 变成切向速度，从 1 走过长度 π 的半圆到达 −1" style="display:block;max-width:100%;height:auto;margin:24px auto;border-radius:6px;"></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">这个运动与指数函数的关系，可以从幂级数看出来。实指数函数 e<sup>t</sup> 求导后仍是自身。它可以写成幂级数 1 + t + t²/2! + t³/3! + …，其中 n! 表示从 1 乘到 n。把参数换成复数 z，这个级数仍收敛，因此可以用它定义复指数函数 exp(z)。令 z = it，再对实数时间 t 求导，得到的恰好是 i × exp(it)，而 t = 0 时的值是 1。这正好满足刚才规定的运动。半圈长 π，走到 −1，写出来就是 exp(iπ) = −1。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">用弧度 x 表示转过的角度，e<sup>ix</sup> 就是在单位圆上报位置。一整圈是 2π，多转多少个整圈，最后的位置都一样。因此，对任意整数 k，都有 e<sup>i(x + 2kπ)</sup> = e<sup>ix</sup>。从这个意义上看，<strong style="font-weight:700;color:#111827;">它把角度按 2π 取模，再映射到圆上的点。</strong> 取模保留下来的仍是一个角度，复指数则给出这个角度对应的复数。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">于是 0、2π、4π 都对应起点 1，π、3π、5π 都对应对面的 −1。再看 e<sup>iπ</sup> = −1，就知道它在说什么：从 1 出发，转过半圈，到达 −1。几个常数为什么会出现在这里，沿着推导都能找到原因。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">这条等式把复数乘法与指数函数联系起来，依据正是上面的定义和推导。但最后一行的简洁，还取决于这些关系怎么写。换一种角度单位、一个指数底数，式子里就会出现额外的系数。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">例如，用角度数 d 报位置，写出来就是 exp(iπd/180)，半圈仍落在 −1。用弧度，那个换算系数刚好消失。以 e 为底也省了一个系数，换成另一个正底数 a，对 aᵗ 求导就会多出 ln(a)。最后把 −1 移到左边，等式就包含了 0。换成用 τ = 2π 记一整圈，同一个点回到起点可以写成 exp(iτ) = 1。增长和旋转之间的联系不会因为换单位而消失。<strong style="font-weight:700;color:#111827;">但五个常数是否同时出现在等式里，移一次项就能改变。</strong></p>
+<h3 id="先定答案，漂亮的等式也能批量凑出来" style="margin:28px 0 14px;text-align:left;font-size:18px;line-height:1.5;font-weight:700;color:#111827;">5.1.  先定答案，漂亮的等式也能批量凑出来</h3><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">如果“几个著名常数放在一起，结果恰好是 0、1 或 −1”就足以令人惊叹，那这样的等式可以现场凑。拿 e、π、√2 和 i 试试，先把答案定好，再往里填常数。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">先凑一个 0：</p>
+<blockquote style="border-left:3px solid #0969da;margin:0;text-align:justify;padding:0.2em 1em;color:#656d76;">
+<p style="margin:0 0 10px;text-align:justify;font-size:16px;line-height:1.75;color:#656d76;">sin²(ln π) + cos²(ln π) − ln e = 0</p>
+</blockquote>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">三角函数里放进 π 和对数，最后再带上 e，看起来跨了好几个领域。拆开却只有两步。对任意实数 a，sin²a + cos²a = 1；而 ln e = 1。整个左边就是 1 − 1。把 ln π 换成 √2，或者换成任何实数，结果都不变。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">再凑一个 1：</p>
+<blockquote style="border-left:3px solid #0969da;margin:0;text-align:justify;padding:0.2em 1em;color:#656d76;">
+<p style="margin:0 0 10px;text-align:justify;font-size:16px;line-height:1.75;color:#656d76;">ln(π<sup>√2</sup>) / (√2 · ln π) = 1</p>
+</blockquote>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">π 的 √2 次方取对数，再除以 √2 · ln π，结果就是 1。原因是 ln(a<sup>b</sup>) = b ln a，分子展开后与分母完全相同。只要 a &gt; 0、a ≠ 1、b ≠ 0，把 π 和 √2 换成符合条件的 a 和 b，就能得到无穷多个这样的等式。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">最后凑一个 −1：</p>
+<blockquote style="border-left:3px solid #0969da;margin:0;text-align:justify;padding:0.2em 1em;color:#656d76;">
+<p style="margin:0 0 10px;text-align:justify;font-size:16px;line-height:1.75;color:#656d76;">exp(iπ[(√2)² + ln e]) = −1</p>
+</blockquote>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">这里的 exp(z) 就是前面定义的 e<sup>z</sup>。方括号里的值是 2 + 1 = 3，所以整个式子是 e<sup>3iπ</sup>。转一圈再转半圈，仍然落在 −1。e、i、π、√2 全到齐了，答案也足够整齐。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">这三条都借用了三角函数、对数和复指数的现成恒等式，把选好的常数填进去。<strong style="font-weight:700;color:#111827;">常数有名、符号密集、结果简单，这种外观可以批量制造。</strong> 要判断一个公式有多少内容，还得追问它揭示了什么关系、证明用了什么，以及换掉那些常数后还剩下什么。仅凭几个常数恰好出现在同一行，我很难再觉得神秘。</p>
+<h2 id="漂亮的公式之外，还有大量繁复和例外" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">6.  漂亮的公式之外，还有大量繁复和例外</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">欧拉公式的简洁，包含了定义、单位和写法的选择。再用这条式子代表数学之美，又筛选了一次。数学里还有大量不这么整齐的东西。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">四色定理的结论就很简洁。画张平面地图，共用一段边界的区域涂不同颜色，四种足够。小学生都可以拿盒彩笔试。证明却得设想一张最小的反例地图，先证明它无论如何都逃不开某一批局部构形，再逐个证明含有那些构形的地图做不了最小反例。后来的一个证明把这批构形压到 633 个。结论几句话就能说明，证明却要交给机器核对这 633 个构形。只看结论，很难想象证明要处理这么多情形。<a href="https://thomas.math.gatech.edu/FC/fourcolor.html" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">四色定理证明作者的说明</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">有些分类结果本身就包含大量例外。数学家用群描述对称，想给有限群找出类似素数的基本构件，这些构件叫有限单群。分类定理给出了成系列的家族，也留下整整 26 个散在群。最大的一个叫魔群，有约 8 × 10<sup>53</sup> 个元素。要把分类写全，这 26 个得一个个算进去。只介绍那些成系列的家族，就漏掉了分类定理的一部分。<a href="https://doi.org/10.1090/S0273-0979-01-00909-0" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">所罗门的分类史</a> · <a href="https://brauer.maths.qmul.ac.uk/Atlas/spor/M/" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">ATLAS 的魔群条目</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">规则简单，也不保证能证明它的结果。随便选一个正整数，偶数除以 2，奇数乘 3 再加 1。从 6 出发，走的是 6、3、10、5、16、8、4、2、1。从任意正整数出发，是不是最终都能到达 1？考拉兹猜想断言答案是肯定的。直接按起始数大小做归纳会遇到障碍。从 5 一步跳到 16，“比 5 小的数都能到 1”帮不上这一跳。一个孩子就能执行的循环，到今天也没人证明它对每个输入都能走到 1。<a href="https://arxiv.org/abs/1909.03562" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">陶哲轩关于考拉兹轨道的论文</a></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">连能单独写出来的实数，都受限于描述它们的文字。固定一种描述语言，从有限的字符表中选取字符，用有限长度的描述给一个实数起名字。一个字符的串排完，排两个字符的，再排三个的……所有有限描述都可以按长度排成一份清单，数学上称为可数。只保留能唯一指定实数的描述，这份清单仍然可数。实数却不可数，无法用这样的清单列尽。光在 0 到 1 之间，这些能被单独点名的数加在一起，总共也占不了一点长度。给名单上的第一个数盖一小段区间，第二段取第一段的一半，下一段再减半。只要把第一段取得足够短，整份名单都盖住以后，总长度还可以小于事先指定的任何正数。这就是测度为零。“所有实数”当然可以指代整个集合，这里的限制针对的是逐个指定的实数。这个限制本身谈不上美丑，却说明教材能逐个写出的数，在实数里只占多小的范围。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">回到给儿子整理的图谱，我最初停在“除数不能为 0”这一行，是因为它看起来破坏了四则运算的整齐。追下去之后，才发现要解释这行字，得交代乘法、分配律和逆运算的要求；要解释最简单的加法，又得交代自然数、后继和递归构造。再往外扩，每一类数都有各自的定义，每一种扩展都有想要保留的性质。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">这些细节都能讲出道理。可把它们全部补回去，那张图就不再只有几条干净的线和几个漂亮的等式了。它还得写满条件、约定、取舍，以及尚未解决的问题。<strong style="font-weight:700;color:#111827;">我越是想把数学解释清楚，就越难觉得它美。</strong></p>
+
+    <section style="margin:34px 0 0;text-align:left;padding-top:18px;border-top:1px solid #e5e7eb;">
+      <p style="margin:0;text-align:left;font-size:14px;line-height:1.7;color:#6b7280;">原文链接：<a href="https://johnsonlee.io/2026/11/28/math-is-not-beautiful/" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">https://johnsonlee.io/2026/11/28/math-is-not-beautiful/</a></p>
+    </section>
+  </main>
+</body>
+</html>

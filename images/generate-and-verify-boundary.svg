@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" role="img" aria-labelledby="generate-and-verify-boundary-title generate-and-verify-boundary-desc">
+  <title id="generate-and-verify-boundary-title">生成与验收的边界</title>
+  <desc id="generate-and-verify-boundary-desc">意图不完整时，先向当事人追问并取得补充。形式规格同时进入生成和检查。检查通过才放行，拒绝则重新生成。</desc>
+  <defs>
+    <marker id="generate-and-verify-boundary-gray" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
+    <marker id="generate-and-verify-boundary-blue" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
+    <marker id="generate-and-verify-boundary-green" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#059669"/></marker>
+    <marker id="generate-and-verify-boundary-amber" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker>
+  </defs>
+  <style>@media (max-width: 480px) { text { font-size: 25px; } }</style>
+  <rect width="960" height="350" fill="#fff"/>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">
+    <rect x="66" y="145" width="144" height="52" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="138.0" y="171.0" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="600" fill="#334155">人的意图</text>
+    <rect x="257" y="33" width="136" height="52" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="325.0" y="59.0" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="600" fill="#334155">形式规格</text>
+    <rect x="454" y="145" width="118" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="513.0" y="171.0" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="600" fill="#1e40af">生成候选</text>
+    <rect x="630" y="145" width="112" height="52" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="686.0" y="171.0" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="600" fill="#065f46">对照检查</text>
+    <rect x="800" y="145" width="94" height="52" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="847.0" y="171.0" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="600" fill="#334155">放行</text>
+    <rect x="66" y="33" width="144" height="52" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="138.0" y="59.0" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="600" fill="#9a3412">追问本人</text>
+    <rect x="630" y="234" width="112" height="49" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="686.0" y="258.5" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="600" fill="#1e40af">拒绝重试</text>
+    <path data-bends="0" d="M110 145 L110 85" fill="none" stroke="#c2410c" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#generate-and-verify-boundary-amber)"/>
+    <path data-bends="0" d="M165 85 L165 145" fill="none" stroke="#c2410c" stroke-width="2" stroke-linejoin="round" marker-end="url(#generate-and-verify-boundary-amber)"/>
+    <path data-bends="1" d="M210 171 L277 171 L277 85" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#generate-and-verify-boundary-gray)"/>
+    <path data-bends="1" d="M357 85 L357 171 L454 171" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" marker-end="url(#generate-and-verify-boundary-blue)"/>
+    <path data-bends="1" d="M393 59 L686 59 L686 145" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#generate-and-verify-boundary-green)"/>
+    <path data-bends="0" d="M572 171 L630 171" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" marker-end="url(#generate-and-verify-boundary-blue)"/>
+    <path data-bends="0" d="M742 171 L800 171" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" marker-end="url(#generate-and-verify-boundary-green)"/>
+    <path data-bends="0" d="M686 197 L686 234" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" marker-end="url(#generate-and-verify-boundary-blue)"/>
+    <path data-bends="1" d="M630 258 L513 258 L513 197" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" marker-end="url(#generate-and-verify-boundary-blue)"/>
+    <rect x="122" y="311" width="13" height="13" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="144" y="317" text-anchor="start" dominant-baseline="central" font-size="17" font-weight="500" fill="#334155">输入与产物</text>
+    <rect x="336" y="311" width="13" height="13" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="358" y="317" text-anchor="start" dominant-baseline="central" font-size="17" font-weight="500" fill="#1e40af">生成</text>
+    <rect x="547" y="311" width="13" height="13" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="569" y="317" text-anchor="start" dominant-baseline="central" font-size="17" font-weight="500" fill="#065f46">验证</text>
+    <rect x="752" y="311" width="13" height="13" rx="3" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="774" y="317" text-anchor="start" dominant-baseline="central" font-size="17" font-weight="500" fill="#9a3412">意图确认</text>
+  </g>
+</svg>

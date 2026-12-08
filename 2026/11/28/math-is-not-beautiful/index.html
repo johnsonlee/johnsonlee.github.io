@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta http-equiv="content-type" content="text/html; charset=utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport"><meta content="yes" name="apple-mobile-web-app-capable"><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"><meta name="theme-color" content="#FFF" id="theme-color"><meta content="telephone=no" name="format-detection"><meta name="description" content="最近在给儿子整理数学知识图谱，从小学到高中，把每个知识点接到它所依赖的东西上。整理到除法，“除数不能为 0”这个条件让我停了下来。写程序这么多年，我当然知道要检查这个条件。这次追究它的来由时，我首先想到的是，除以 0，会不会是数学的一个 bug？ 一门以严密著称的学科，为什么连最基础的四则运算都要留下一个特例？这个限制到底来自哪里，学术上又有没有人研究过怎样让除以 0 也有意义？"><meta name="baidu-site-verification" content="sSd2p2uQfO"><meta name="keywords" content="李景森,johnsonlee,johnson,lijingsen,jingsen,ai,agent,llm,claude,claude code,ai工程化,harness,harness engineering,autoevolve,prompt engineering,RAG,agentic,MCP,AGI,vibe coding,ai coding,copilot,cursor,chatgpt,openai,anthropic,transformer,fine-tuning,embedding,multimodal,chain of thought,function calling,tool use,RLHF,ai native,架构设计,性能优化,滴滴,快手,我在滴滴做架构,booster,virtualapk,android,java,kotlin,performance,optimizer,flutter,javascript,typescript,node.js"><link rel="canonical" href="https://johnsonlee.io/2026/11/28/math-is-not-beautiful/"><link rel="alternate" hreflang="en" href="https://johnsonlee.io/en/2026/11/28/math-is-not-beautiful/"><link rel="alternate" hreflang="zh-CN" href="https://johnsonlee.io/2026/11/28/math-is-not-beautiful/"><link rel="alternate" hreflang="x-default" href="https://johnsonlee.io/2026/11/28/math-is-not-beautiful/"><meta property="og:title" content="数学一点也不美"><meta property="og:description" content="最近在给儿子整理数学知识图谱，从小学到高中，把每个知识点接到它所依赖的东西上。整理到除法，“除数不能为 0”这个条件让我停了下来。写程序这么多年，我当然知道要检查这个条件。这次追究它的来由时，我首先想到的是，除以 0，会不会是数学的一个 bug？ 一门以严密著称的学科，为什么连最基础的四则运算都要留下一个特例？这个限制到底来自哪里，学术上又有没有人研究过怎样让除以 0 也有意义？"><meta property="og:type" content="article"><meta property="og:url" content="https://johnsonlee.io/2026/11/28/math-is-not-beautiful/"><meta property="og:image" content="https://johnsonlee.io/og-cards/math-is-not-beautiful.png"><meta property="og:site_name" content="Johnson Lee"><meta property="og:locale" content="zh_CN"><meta property="article:published_time" content="2026-11-28T22:05:00.000Z"><meta property="article:author" content="Johnson Lee"><meta property="article:tag" content="Math"><meta property="article:tag" content="Axiom"><meta property="article:tag" content="First Principles"><meta property="article:tag" content="Critical Thinking"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="数学一点也不美"><meta name="twitter:description" content="最近在给儿子整理数学知识图谱，从小学到高中，把每个知识点接到它所依赖的东西上。整理到除法，“除数不能为 0”这个条件让我停了下来。写程序这么多年，我当然知道要检查这个条件。这次追究它的来由时，我首先想到的是，除以 0，会不会是数学的一个 bug？ 一门以严密著称的学科，为什么连最基础的四则运算都要留下一个特例？这个限制到底来自哪里，学术上又有没有人研究过怎样让除以 0 也有意义？"><meta name="twitter:image" content="https://johnsonlee.io/og-cards/math-is-not-beautiful.png"><title>数学一点也不美 | Johnson Lee</title><script>(function(){var h=new Date().getHours();if(h<6||h>=19){document.documentElement.setAttribute('data-weather','night');var m=document.getElementById('theme-color');if(m)m.setAttribute('content','#020617')}})();</script><link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;display=swap"><link rel="stylesheet" type="text/css" href="/css/style.css"><link rel="preload" type="text/css" href="/libs/pure/1.0.0/pure-min.css" as="style" onload="this.rel=&quot;stylesheet&quot;"><link rel="preload" type="text/css" href="/libs/pure/1.0.0/grids-responsive-min.css" as="style" onload="this.rel=&quot;stylesheet&quot;"><link rel="preload" href="/libs/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.rel=&quot;stylesheet&quot;"><link rel="icon" mask="" sizes="any" href="/favicon.ico"><link rel="Shortcut Icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png"><link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Johnson Lee"><link rel="alternate" type="application/atom+xml" href="/atom.en.xml" title="Johnson Lee (English)" hreflang="en"><script type="text/javascript" src="/js/weather-theme.js" defer></script><script type="text/javascript" src="/js/weather-canvas.js" defer></script><script type="text/javascript" src="/js/i18n-switch.js" defer></script><script type="text/javascript" src="/libs/loadCSS/2.1.0/loadCSS.js" async></script><script>function load() {
+  return Promise.all(Array.prototype.map.call(arguments, (src) => {
+    return new Promise((resolve, reject) => {
+      var script = document.createElement("script");
+      script.asrc = 1;
+      script.src = src;
+      var sibling = document.getElementsByTagName("script")[0];
+      sibling.parentNode.insertBefore(script, sibling);
+      script.onload = function() {
+        resolve();
+      }
+    })
+  }));
+}
+String.prototype.replaceAll = function(search, replacement) {
+  var target = this;
+  return target.split(search).join(replacement);
+};</script><meta name="generator" content="Hexo 8.1.1"></head><body><div class="body_container"><img src="/og-cards/math-is-not-beautiful.png" style="display:none"><div id="header"><div class="site-name"><h1 class="hidden">数学一点也不美</h1><a id="logo" href="/.">Johnson Lee</a><p class="description">Get into trouble, make mistakes, fight, love, live</p></div><div id="nav-menu"><a class="current" href="/."><i class="fa fa-home"> 首页</i></a><a href="/archives/"><i class="fa fa-archive"> 归档</i></a><a href="/tags/"><i class="fa fa-tag"> 标签</i></a><a target="_blank" rel="noopener" href="https://about.johnsonlee.io/"><i class="fa fa-user"> 关于</i></a><a href="/atom.xml"><i class="fa fa-rss"> 订阅</i></a></div><button class="lang-switch" type="button" data-target-lang="en" title="English">EN</button></div><div class="pure-g" id="layout"><div class="pure-u-1 pure-u-md-3-4"><div class="content_container"><div class="post"><h1 class="post-title">数学一点也不美</h1><div class="post-meta">Nov 28, 2026<span> | </span><span class="category"><a href="/categories/Independent-Thinking/">Independent Thinking</a></span><span class="post-time"><span class="post-meta-item-text"> | </span><span class="post-meta-item-icon"><i class="fa fa-keyboard-o"></i><span class="post-count"> 7.5k</span><span class="post-meta-item-text"> 字</span></span></span><span class="post-time"> | <span class="post-meta-item-icon"><i class="fa fa-hourglass-half"></i><span class="post-count"> 26</span><span class="post-meta-item-text"> 分钟</span></span></span></div><div class="post-content"><p>最近在给儿子整理数学知识图谱，从小学到高中，把每个知识点接到它所依赖的东西上。整理到除法，“除数不能为 0”这个条件让我停了下来。写程序这么多年，我当然知道要检查这个条件。这次追究它的来由时，我首先想到的是，除以 0，会不会是数学的一个 bug？</p>
+<p>一门以严密著称的学科，为什么连最基础的四则运算都要留下一个特例？这个限制到底来自哪里，学术上又有没有人研究过怎样让除以 0 也有意义？</p>
+<span id="more"></span>
+
+<h2 id="除数要包括-0，就保不住原来的算术规则"><a href="#除数要包括-0，就保不住原来的算术规则" class="headerlink" title="除数要包括 0，就保不住原来的算术规则"></a>除数要包括 0，就保不住原来的算术规则</h2><p>除法是乘法的逆运算。下图左侧，1 乘以 2 得到 2；从结果 2 沿箭头往回找，就能找到输入 1，这对应 2 ÷ 2 &#x3D; 1。对任意实数，乘以 2 后都能这样找回原数。图右侧换成乘以 0，所有输入都得到 0。仅凭结果 0，就无法确定原来的输入。</p>
+<p><img src="/images/math-is-not-beautiful/zero.svg" alt="乘 2 时从输出可以找回输入，乘 0 时所有箭头都指向 0"></p>
+<p>乘零的箭头都指向 0，倒着找输入时就会遇到两种情况。算 <code>1/0</code>，得找哪个数乘 0 能到 1，一条路都没有。算 <code>0/0</code>，路倒是有，原来哪个数都行。一个没有解，一个没有唯一解。<strong>除法需要给出一个确定的数，这两种情形都做不到。</strong></p>
+<p>也可以硬给 <code>1/0</code> 起个名字，叫它 k。麻烦出在下一步，若仍按通常的除法规则把分母乘回去，得到 k × 0 &#x3D; 1。可分配律给出 k × 0 &#x3D; k × (0 + 0) &#x3D; k × 0 + k × 0，两边同时减去 k × 0，就只剩 k × 0 &#x3D; 0。要让两行算式同时成立，得接受 1 &#x3D; 0。再拿任意数乘这个等式，所有数都相等了。只要除法仍要求“把乘法倒过来”，0 就只能排除在外。要给除以 0 一个结果，就得改规则。</p>
+<h3 id="给除以-0-一个结果，限制就转移到别处"><a href="#给除以-0-一个结果，限制就转移到别处" class="headerlink" title="给除以 0 一个结果，限制就转移到别处"></a>给除以 0 一个结果，限制就转移到别处</h3><p>有人把这个问题写成了论文。Bergstra、Hirshfeld 和 Tucker 研究过一种叫 meadow 的代数结构，给每个元素都配上倒数，包括 0。在他们选的两条逆运算公理下，可以推出 0 的倒数等于 0。把这个约定用在有理数上，1&#x2F;0 就等于 0。现在每个除法算式都有值了，可要约掉分母，照样得问它是不是 0。“不能为 0”这个条件仍然存在，只是约束的对象变成了分母能否约掉。<a target="_blank" rel="noopener" href="https://arxiv.org/abs/0901.0823">关于 meadow 和除法的原论文</a></p>
+<p>另一个办法是给无穷远安排一个位置，这需要先引入复数。实数的平方不会是 −1，于是另引入一个满足 i² &#x3D; −1 的元素 i，把 x + iy 这样的数称为复数，其中 x 和 y 都是实数。把实数轴横着放，再加一条表示虚部的纵轴，x + iy 就对应平面上的点 (x, y)。这就是复平面。取倒数会把点移到新的位置，例如 1&#x2F;2 变成 2，1&#x2F;4 变成 4。一般地，非零复数到原点的距离为 r，它的倒数到原点的距离就是 1&#x2F;r。因此，原来的点越靠近 0，倒数对应的点就越远离 0。</p>
+<p><img src="/images/math-is-not-beautiful/complex-reciprocal.svg" alt="复平面用横轴表示实部、纵轴表示虚部；正实轴上 1/2 和 1/4 的倒数分别位于 2 和 4"></p>
+<p>为了表示这些越走越远的点，可以让一个球的南极接触复平面的原点。从北极向平面上的任意一点连线，直线与球面的另一个交点，就是这个平面点在球面上的对应位置。原点对应南极。平面上的点越远，连线就越接近水平，球面上的交点也越靠近北极。朝任何方向走远，结果都一样。</p>
+<p><img src="/images/math-is-not-beautiful/riemann-sphere.svg" alt="黎曼球面的侧视图；平面上的点离原点越远，对应的球面点越靠近北极"></p>
+<p>所有有限的复数都有了位置，唯独北极还空着。把北极记作 ∞，就得到黎曼球面。在这个空间里，取倒数可以连续地扩展到 0 和 ∞，规定它们互相对应。这样就能表达“趋近 0 时，倒数趋向无穷远”这件事。但给无穷远安排一个位置，并不意味着可以照搬普通算术的所有规则，∞ − ∞ 依然没有定义。<a target="_blank" rel="noopener" href="https://complexanalysis.org/web/sec_reciprocal-transformation.html">复分析教材中的倒数映射</a></p>
+<p>计算机处理除零，还要考虑计算能否继续。IEEE 754 浮点运算在默认异常处理下，让 <code>1.0 / +0.0</code> 返回正无穷，让 <code>0.0 / 0.0</code> 返回 NaN，后续计算还能继续。NaN 连跟自己做数值相等比较都返回假。Lean 的数学库给实数除法选了另一个返回值，规定任何 x 除以 0 都等于 0。这样写下 x &#x2F; y 时无需附证明，等到要证明 (x &#x2F; y) × y &#x3D; x，才需要 y ≠ 0 这个条件。各个系统可以这样处理除零，乘以 0 丢失的输入信息却没有恢复。<a target="_blank" rel="noopener" href="https://docs.oracle.com/cd/E19422-01/819-3693/ncg_handle.html">浮点异常的默认结果</a> · <a target="_blank" rel="noopener" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Defs.html">Mathlib 的域定义</a></p>
+<p>这些方案都有各自的用处，但没有一种能同时保住“所有数都能除”和原来的全部算术规律。给除零一个值，条件就得加在别的地方。起初只觉得 0 是个碍眼的例外，追究下来，连“除法应该满足什么”都需要选择。</p>
+<p>刚才的证明还用了展开括号、两边减去同一个数。这些规则又是从哪来的？我想从最简单的 1 + 1 &#x3D; 2 开始，把加法的来由弄清楚。</p>
+<h2 id="追问-1-1-2，最后追到了人为的定义"><a href="#追问-1-1-2，最后追到了人为的定义" class="headerlink" title="追问 1 + 1 &#x3D; 2，最后追到了人为的定义"></a>追问 1 + 1 &#x3D; 2，最后追到了人为的定义</h2><p>先从通常的自然数序列 0、1、2、3……出发，用 S 表示“下一个”，也叫后继。于是 1 是 S(0)，2 是 S(1)。加法的递归定义写成下面两条规则。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">a + 0    = a</span><br><span class="line">a + S(b) = S(a + b)</span><br></pre></td></tr></table></figure>
+
+<p>用它们推导，便有 1 + 1 &#x3D; 1 + S(0) &#x3D; S(1 + 0) &#x3D; S(1) &#x3D; 2。计算只有一行。可第二条规则右边已经出现了加号，加法还没定义完，就用上了加法。要接受这样的递归定义，得先证明满足这两条规则的运算存在，而且任何两个满足规则的运算都会给出相同的结果。</p>
+<p>可以暂时不用加号来描述这个构造。固定一个自然数 a，给自然数的每个位置填一个值。起点填 a，下一个位置填 S(a)，再下一个填 S(S(a))。填的时候只用了一个已经会做的动作：取后继。假设有两个函数都满足这个约定，它们在起点的值相同。若在某个位置的值相同，取后继后仍然相同。由归纳可知，它们在所有位置的值都相同，这就证明了唯一性。</p>
+<p>至于这样一张无限的表能不能作为一个函数存在，戴德金的做法是先在每一段有限的开头上构造它，再证明后一段总和前一段接得上。这些相容的结果合起来，就给出了整张表。把这张表在位置 b 上的值记作 a + b，就定义了与固定数 a 相加的运算。对每个 a 都作同样的构造，便得到了自然数加法。<a target="_blank" rel="noopener" href="https://sgslogic.net/t20/courses/math140/dedekind-book.pdf">戴德金《数是什么，数应当是什么？》第 125、126 条</a></p>
+<p>构造加法之前，自然数及其后继关系必须已经给定。戴德金把自然数的基础归结为一个集合、一个起点和一个后继映射。用这里从 0 起算的记法，可以把三者写成 (N, 0, S)，他的原书则从 1 起算。光列出三样东西还不够：后继不能把不同位置合并，起点不能是谁的后继，从起点沿着 S 生成的链还得占满 N。最后一条排除了从起点无法到达的额外元素。在这些条件下，得到的结构在同构意义下唯一，即不同模型的元素可以一一对应，并保持起点和后继关系。纸上的 0、1、2、3，则是这些位置的名字。</p>
+<p>既然 1、2、3……这些符号只是助记符，也是人为定义的，那我能不能把 1、3、5……定义为自然数序列？</p>
+<p>可以。沿用前面从 0 开始的表述，把新序列的起点记作 1，规定 1 的后继是 3，3 的后继是 5，依此类推。每个元素都有后继，不同元素的后继不同，起点 1 不会成为任何元素的后继，而且从 1 出发可以遍历整个序列。这套定义满足同样的结构要求。</p>
+<table>
+<thead>
+<tr>
+<th>序列中的位置</th>
+<th>起点</th>
+<th>第一次取后继</th>
+<th>第二次取后继</th>
+<th>第三次取后继</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通常使用的符号</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>重新定义的符号</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+</tr>
+</tbody></table>
+<p>加法也要根据新的起点和后继来定义。用 ⊕ 表示这套加法，起点 1 就承担原来 0 的作用，因此 a ⊕ 1 &#x3D; a。3 是起点的后继，所以 a ⊕ 3 就是 a 的后继。于是 3 ⊕ 3 &#x3D; 5，对应通常写法中的 1 + 1 &#x3D; 2。</p>
+<p>这里的 1、3、5 使用的是新定义赋予的含义。如果同时保留它们作为普通整数的含义，就得明确区分两种运算。在普通整数运算下，新加法可以写成 a ⊕ b &#x3D; a + b − 1。<strong>自然数的结构要求，并没有规定必须用 0、1、2、3 这组符号来表示它。</strong></p>
+<p>加法可以严密地构造出来，代价是先接受自然数的结构及相应的基础。再把自然数放进集合论，还可以继续追问集合论的公理。往下追一层，就多一组证明需要依赖的前提。<strong>我想找一个不用先接受什么就能成立的起点，结果连 1 + 1 &#x3D; 2 都要带着前提来读。</strong></p>
+<h2 id="公理还得照着已有的算术来选"><a href="#公理还得照着已有的算术来选" class="headerlink" title="公理还得照着已有的算术来选"></a>公理还得照着已有的算术来选</h2><p>规定一个起点和一种后继关系，再要求它们满足上面的条件，就能描述自然数的结构。这些条件就是推导所依赖的公理。可算术在历史上的发展顺序恰好倒过来。先有计数和计算，隔了很久，才有为它们寻找基础的工作。</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>已经在做什么</th>
+<th>后来需要补上的东西</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>公元前第二千纪</td>
+<td>巴比伦、埃及的数学文献中已有计算表、分数和面积问题。<a target="_blank" rel="noopener" href="https://cdli.earth/artifacts/493017">古巴比伦乘法表泥板</a></td>
+<td>这些计算远早于现代自然数公理</td>
+</tr>
+<tr>
+<td>约公元前 300 年</td>
+<td>欧几里得《几何原本》用定义、公设和共同概念组织证明，内容包括几何与数论</td>
+<td>当时已经有公理化的论证方式，自然数的现代基础仍是更晚的问题</td>
+</tr>
+<tr>
+<td>16 世纪</td>
+<td>复数进入代数方程的计算。<a target="_blank" rel="noopener" href="https://old.maa.org/node/2071663">邦贝利《代数学》书页</a></td>
+<td>复数的解释与严格构造继续发展</td>
+</tr>
+<tr>
+<td>17 世纪</td>
+<td>牛顿、莱布尼茨发展微积分。<a target="_blank" rel="noopener" href="https://old.maa.org/press/periodicals/convergence/mathematical-treasure-leibnizs-papers-on-calculus-differential-calculus">莱布尼茨 1684 年的微分学论文</a></td>
+<td>极限与实数的现代基础主要在 19 世纪建立</td>
+</tr>
+<tr>
+<td>19 世纪</td>
+<td>分析趋向严格化，代数开始系统研究运算满足的规则</td>
+<td>运算适用的对象和条件被明确区分</td>
+</tr>
+<tr>
+<td>1888 至 1889 年</td>
+<td>戴德金与皮亚诺先后发表关于自然数基础的工作</td>
+<td>早已熟练使用的算术有了现代形式的基础描述</td>
+</tr>
+<tr>
+<td>1908 年及此后</td>
+<td>策梅洛提出集合论公理，1922 年前后又有弗兰克尔、斯科伦等人的改进</td>
+<td>后来形成 ZF 及加入选择公理的 ZFC，成为广泛使用的数学基础</td>
+</tr>
+</tbody></table>
+<p>古埃及的莱因德纸草保存了分数、乘除和面积计算；《几何原本》第七至九卷则讨论数论。从古代计算文献到 1889 年的自然数公理，中间隔着几千年。<a target="_blank" rel="noopener" href="https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum_2.pdf">大英博物馆的莱因德纸草说明</a> · <a target="_blank" rel="noopener" href="https://aleph0.clarku.edu/~djoyce/elements/bookVII/bookVII.html">《几何原本》第七卷</a> · <a target="_blank" rel="noopener" href="https://mathshistory.st-andrews.ac.uk/Biographies/Zermelo/">策梅洛公理及后续发展</a></p>
+<p>交换律、分配律所描述的规律，也远早于这些名称。《几何原本》第七卷第十六命题已经证明，在该书讨论的正整数范围内，调换两因子的次序不改变乘积。到了 1814 年，Servois 在研究算子时使用了“交换”“分配”这些术语。十九世纪的变化，是把运算规律进一步抽出来，研究哪些对象和运算满足它们。<a target="_blank" rel="noopener" href="https://mathcs.clarku.edu/~djoyce%20/java/elements/bookVII/propVII16.html">《几何原本》第七卷第十六命题</a> · <a target="_blank" rel="noopener" href="https://www.numdam.org/item/AMPA_1814-1815__5__93_0.pdf">Servois 的 1814 年论文</a></p>
+<p><strong>计数和四则运算，比它们自己的现代公理早了几千年。</strong> 所以寻找算术基础的人，手里早已有大量必须解释的结果。新提出的前提能不能把这些结果重新推出来，本来就是判断它们是否合适的重要依据。</p>
+<p>罗素在 1907 年讨论数学基础时，特意拿 2 + 2 &#x3D; 4 举例。从逻辑上，少数前提可以推出这个等式。但要问凭什么接受这些前提，方向就倒过来了：我们本来就有理由相信这个等式，能把它和别的熟悉结果一并推出，是接受前提的理由之一。写程序的人都知道，一个测试通过不能证明整个实现正确，可连这个测试都过不了，就该先问自己实现的究竟是哪种加法。<a target="_blank" rel="noopener" href="https://russell.humanities.mcmaster.ca/our-work/collected-papers/volumes-of-the-collected-papers/">罗素的《发现数学前提的回溯方法》，文集第五卷</a></p>
+<p>1 + 1 &#x3D; 2 也是如此。<strong>在证明里，1 + 1 &#x3D; 2 是结论。在挑选公理的时候，它是验收用例。</strong> 皮亚诺把算术写成公理以前，人已经算了几千年账。从公理推出算术的逻辑顺序，与人类先学会计算、再整理基础的历史顺序，恰好相反。<a target="_blank" rel="noopener" href="https://books.google.com/books?id=z80GAAAAYAAJ">皮亚诺 1889 年的《算术原理》</a></p>
+<p>微积分的基础也经历过这样的补建。1858 年，戴德金在苏黎世第一次讲微积分，要说明一个有上界、一直递增的量为什么有极限，讲到这里还得求助于一条直线的几何直观。他对这种依赖几何直观的证明并不满意。要凭算术把这堂课讲完，就得说清楚实数轴为什么没有洞。他后来用有理数的分割给出了构造。从有理数构造实数，正是在为已经使用的分析方法补上基础。<a target="_blank" rel="noopener" href="https://sgslogic.net/t20/courses/math140/dedekind-book.pdf">戴德金《连续性与无理数》序言</a></p>
+<table>
+<thead>
+<tr>
+<th>观察角度</th>
+<th>顺序</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上述算术与分析的历史</td>
+<td>先计算和使用 → 总结规律、发展证明 → 回头整理定义和基础</td>
+</tr>
+<tr>
+<td>公理化教材的组织方式</td>
+<td>先交代公理和基本概念 → 给出定义 → 推导定理 → 展示应用</td>
+</tr>
+</tbody></table>
+<p>各个分支的证明、定义和公理也会交错发展，表里概括的是前面这些案例共同呈现的方向。<strong>教材把后来整理出来的基础放在开头，再从那里往下推。</strong> 按这条逻辑顺序读下去，很容易以为数学当初也是这样长出来的。</p>
+<p>熟悉的结果早就在那里，后来才找到能把它们组织起来的前提。课本省略了寻找、试用和修改的过程，留下从几条前提推到结论的整齐路线。知道这个先后顺序以后，我更难觉得数学原本就这么整齐。</p>
+<h2 id="数系越扩越大，“数”本身却没有统一判据"><a href="#数系越扩越大，“数”本身却没有统一判据" class="headerlink" title="数系越扩越大，“数”本身却没有统一判据"></a>数系越扩越大，“数”本身却没有统一判据</h2><p>按教材的包含关系看下去，数系扩展很像维护代码。自然数容纳不了 2 − 5，于是引入负数；整数容纳不了 1 ÷ 2，于是引入分数。这样的学习顺序很容易留下一个印象，数学一直在给已有定义打补丁。</p>
+<p><img src="/images/math-is-not-beautiful/families.svg" alt="自然数、整数、有理数和实数层层相套，各层标出新包含的例子"></p>
+<p>这张图容易让人觉得，每遇到一道做不了的题，就必须向外扩一层。可自然数里算不了 2 − 5，也可以把这道题留在减法的适用范围之外，就像普通除法排除 0 一样。还可以规定，不够减就返回 0。这样每次都有结果，但 2 减 5 得到 0，再加 5 就回不到 2。</p>
+<p>如果坚持每道减法都要有答案，而且减去一个数后再加回来必须得到原数，那么 2 − 5 的结果就得满足 x + 5 &#x3D; 2。自然数里找不到这样的 x，引入负数后，−3 满足了要求。<strong>扩展数系之前，先要决定哪些运算规律必须保留。</strong></p>
+<p>选择了扩展，还得证明原有对象的运算关系在新系统里仍然成立。从自然数到整数、再到有理数，每一步都有构造工作要做。</p>
+<p>例如，用自然数对表示差，(2, 5) 和 (7, 10) 都代表 −3，构造整数时就得把这样的数对视为同一个对象。原有自然数 n 可以用 (n, 0) 表示，数对相加按两项分别相加定义。这样 (2, 0) + (3, 0) &#x3D; (5, 0)，便保留了原来的 2 + 3 &#x3D; 5。再用整数对构造分数，1&#x2F;2 和 2&#x2F;4 也必须代表同一个数。分母要排除 0，交叉相乘相等的整数对则归为一类。每往外画一圈，都得先规定哪些不同的写法表示同一个对象。</p>
+<p>轮到实数，还要问“什么叫越来越近”。从 1.4² &lt; 2 &lt; 1.5² 开始，不断细分区间，找到平方小于 2 的下界和平方大于 2 的上界。区间可以任意缩小，却没有有理数的平方恰好等于 2。要容纳这个缺口，可以用有理数序列构造新的对象。如果一列数越往后，任意两项的距离都能小于事先指定的任意正数，就称它为柯西序列。把对应项之差趋向 0 的两列序列归为同一类，再定义这些类之间的运算，就能构造出实数。整个过程已经采用了一种距离，即两数之差的绝对值。</p>
+<p>距离也可以按另一种需要来定义。比如，比较两个整数除以 3、9、27 乃至更高的 3 的幂时，余数能在多少层上相同。这回 81 比 3 更像 0。3 和 0 除以 3 余数相同，除以 9 就露馅。81 和 0 一直到除以 81 都分不出来。按这把尺，非零整数里每多一个因子 3，到 0 的距离就缩为原来的三分之一。</p>
+<p><img src="/images/math-is-not-beautiful/distance.svg" alt="同一列 3 的幂在通常距离下远离 0，在 3 进距离下趋向 0"></p>
+<p>于是 3、9、27、81……在通常的数轴上一路跑远，在 3 进距离下却一步步走向 0。这把尺也能量有理数。用这把尺定义柯西序列，再按同样的完备化过程构造，得到的就是 3 进数。前面把自然数序列写成 1、3、5……，保留了原有的后继和运算关系。这里连哪一串数趋向 0 都变了。补全得到什么数系，取决于事先采用什么距离。<a target="_blank" rel="noopener" href="https://www.math.utoronto.ca/~ila/ANTBook.pdf">有理数的完备化与 p 进数</a></p>
+<p>那张套框图的最外层是实数，虚数单位 i 就在框外。还可以继续画一层复数，却仍然容纳不了四元数。四元数是在实数之外再引入 i、j、k 三个单位所构造的数系，连乘法交换律都放弃了，其中 ij &#x3D; k，而 ji &#x3D; −k。自然数、有理数、四元数，各有明确定义。把它们一概称为“数”的这个习惯，却没有给我一个通用判据，拿来就能决定任意一种新造的对象算不算数。<strong>这张图能告诉儿子 1&#x2F;2 属于哪几层。它回答不了“所有的数有哪些”。</strong></p>
+<p>从除零追到数系扩展，运算的适用范围、要保留的性质，甚至“越来越近”的含义，都需要选择。每种选择都有理由，也都得单独解释。前提越来越多，范围不断调整，这套体系很难再让我觉得天然完整、匀称。</p>
+<h2 id="连欧拉公式的简洁，也有约定的成分"><a href="#连欧拉公式的简洁，也有约定的成分" class="headerlink" title="连欧拉公式的简洁，也有约定的成分"></a>连欧拉公式的简洁，也有约定的成分</h2><p>复数扩展了数的范围，也带来了经常被用来赞美数学之美的欧拉恒等式，e<sup>iπ</sup> + 1 &#x3D; 0。自然对数的底数 e、虚数单位 i、圆周率 π，再加上 1 和 0，五个常数出现在同一个等式里。这五个常数能写在一起，又有多少取决于定义时的选择？</p>
+<p>在复平面上，乘 i 会把一个朝右的箭头转到正上方，再乘一次就指向左边，因为 i² &#x3D; −1。对任意位置 z &#x3D; x + iy 也一样，乘开得到 −y + ix，坐标 (x, y) 变成 (−y, x)，正好逆时针转九十度。</p>
+<p>让一个点从 1 出发，规定它每一刻的速度等于当前位置乘 i。点走到 1，速度朝上。走到 i，速度就朝左。速度始终与半径垂直，点就沿圆走。速度的长度又等于半径，在这个单位圆上，每走一个时间单位恰好走一个单位的弧长。</p>
+<p><img src="/images/math-is-not-beautiful/rotation.svg" alt="单位圆上位置向量乘 i 变成切向速度，从 1 走过长度 π 的半圆到达 −1"></p>
+<p>这个运动与指数函数的关系，可以从幂级数看出来。实指数函数 e<sup>t</sup> 求导后仍是自身。它可以写成幂级数 1 + t + t²&#x2F;2! + t³&#x2F;3! + …，其中 n! 表示从 1 乘到 n。把参数换成复数 z，这个级数仍收敛，因此可以用它定义复指数函数 exp(z)。令 z &#x3D; it，再对实数时间 t 求导，得到的恰好是 i × exp(it)，而 t &#x3D; 0 时的值是 1。这正好满足刚才规定的运动。半圈长 π，走到 −1，写出来就是 exp(iπ) &#x3D; −1。</p>
+<p>用弧度 x 表示转过的角度，e<sup>ix</sup> 就是在单位圆上报位置。一整圈是 2π，多转多少个整圈，最后的位置都一样。因此，对任意整数 k，都有 e<sup>i(x + 2kπ)</sup> &#x3D; e<sup>ix</sup>。从这个意义上看，<strong>它把角度按 2π 取模，再映射到圆上的点。</strong> 取模保留下来的仍是一个角度，复指数则给出这个角度对应的复数。</p>
+<p>于是 0、2π、4π 都对应起点 1，π、3π、5π 都对应对面的 −1。再看 e<sup>iπ</sup> &#x3D; −1，就知道它在说什么：从 1 出发，转过半圈，到达 −1。几个常数为什么会出现在这里，沿着推导都能找到原因。</p>
+<p>这条等式把复数乘法与指数函数联系起来，依据正是上面的定义和推导。但最后一行的简洁，还取决于这些关系怎么写。换一种角度单位、一个指数底数，式子里就会出现额外的系数。</p>
+<p>例如，用角度数 d 报位置，写出来就是 exp(iπd&#x2F;180)，半圈仍落在 −1。用弧度，那个换算系数刚好消失。以 e 为底也省了一个系数，换成另一个正底数 a，对 aᵗ 求导就会多出 ln(a)。最后把 −1 移到左边，等式就包含了 0。换成用 τ &#x3D; 2π 记一整圈，同一个点回到起点可以写成 exp(iτ) &#x3D; 1。增长和旋转之间的联系不会因为换单位而消失。<strong>但五个常数是否同时出现在等式里，移一次项就能改变。</strong></p>
+<h3 id="先定答案，漂亮的等式也能批量凑出来"><a href="#先定答案，漂亮的等式也能批量凑出来" class="headerlink" title="先定答案，漂亮的等式也能批量凑出来"></a>先定答案，漂亮的等式也能批量凑出来</h3><p>如果“几个著名常数放在一起，结果恰好是 0、1 或 −1”就足以令人惊叹，那这样的等式可以现场凑。拿 e、π、√2 和 i 试试，先把答案定好，再往里填常数。</p>
+<p>先凑一个 0：</p>
+<blockquote>
+<p>sin²(ln π) + cos²(ln π) − ln e &#x3D; 0</p>
+</blockquote>
+<p>三角函数里放进 π 和对数，最后再带上 e，看起来跨了好几个领域。拆开却只有两步。对任意实数 a，sin²a + cos²a &#x3D; 1；而 ln e &#x3D; 1。整个左边就是 1 − 1。把 ln π 换成 √2，或者换成任何实数，结果都不变。</p>
+<p>再凑一个 1：</p>
+<blockquote>
+<p>ln(π<sup>√2</sup>) &#x2F; (√2 · ln π) &#x3D; 1</p>
+</blockquote>
+<p>π 的 √2 次方取对数，再除以 √2 · ln π，结果就是 1。原因是 ln(a<sup>b</sup>) &#x3D; b ln a，分子展开后与分母完全相同。只要 a &gt; 0、a ≠ 1、b ≠ 0，把 π 和 √2 换成符合条件的 a 和 b，就能得到无穷多个这样的等式。</p>
+<p>最后凑一个 −1：</p>
+<blockquote>
+<p>exp(iπ[(√2)² + ln e]) &#x3D; −1</p>
+</blockquote>
+<p>这里的 exp(z) 就是前面定义的 e<sup>z</sup>。方括号里的值是 2 + 1 &#x3D; 3，所以整个式子是 e<sup>3iπ</sup>。转一圈再转半圈，仍然落在 −1。e、i、π、√2 全到齐了，答案也足够整齐。</p>
+<p>这三条都借用了三角函数、对数和复指数的现成恒等式，把选好的常数填进去。<strong>常数有名、符号密集、结果简单，这种外观可以批量制造。</strong> 要判断一个公式有多少内容，还得追问它揭示了什么关系、证明用了什么，以及换掉那些常数后还剩下什么。仅凭几个常数恰好出现在同一行，我很难再觉得神秘。</p>
+<h2 id="漂亮的公式之外，还有大量繁复和例外"><a href="#漂亮的公式之外，还有大量繁复和例外" class="headerlink" title="漂亮的公式之外，还有大量繁复和例外"></a>漂亮的公式之外，还有大量繁复和例外</h2><p>欧拉公式的简洁，包含了定义、单位和写法的选择。再用这条式子代表数学之美，又筛选了一次。数学里还有大量不这么整齐的东西。</p>
+<p>四色定理的结论就很简洁。画张平面地图，共用一段边界的区域涂不同颜色，四种足够。小学生都可以拿盒彩笔试。证明却得设想一张最小的反例地图，先证明它无论如何都逃不开某一批局部构形，再逐个证明含有那些构形的地图做不了最小反例。后来的一个证明把这批构形压到 633 个。结论几句话就能说明，证明却要交给机器核对这 633 个构形。只看结论，很难想象证明要处理这么多情形。<a target="_blank" rel="noopener" href="https://thomas.math.gatech.edu/FC/fourcolor.html">四色定理证明作者的说明</a></p>
+<p>有些分类结果本身就包含大量例外。数学家用群描述对称，想给有限群找出类似素数的基本构件，这些构件叫有限单群。分类定理给出了成系列的家族，也留下整整 26 个散在群。最大的一个叫魔群，有约 8 × 10<sup>53</sup> 个元素。要把分类写全，这 26 个得一个个算进去。只介绍那些成系列的家族，就漏掉了分类定理的一部分。<a target="_blank" rel="noopener" href="https://doi.org/10.1090/S0273-0979-01-00909-0">所罗门的分类史</a> · <a target="_blank" rel="noopener" href="https://brauer.maths.qmul.ac.uk/Atlas/spor/M/">ATLAS 的魔群条目</a></p>
+<p>规则简单，也不保证能证明它的结果。随便选一个正整数，偶数除以 2，奇数乘 3 再加 1。从 6 出发，走的是 6、3、10、5、16、8、4、2、1。从任意正整数出发，是不是最终都能到达 1？考拉兹猜想断言答案是肯定的。直接按起始数大小做归纳会遇到障碍。从 5 一步跳到 16，“比 5 小的数都能到 1”帮不上这一跳。一个孩子就能执行的循环，到今天也没人证明它对每个输入都能走到 1。<a target="_blank" rel="noopener" href="https://arxiv.org/abs/1909.03562">陶哲轩关于考拉兹轨道的论文</a></p>
+<p>连能单独写出来的实数，都受限于描述它们的文字。固定一种描述语言，从有限的字符表中选取字符，用有限长度的描述给一个实数起名字。一个字符的串排完，排两个字符的，再排三个的……所有有限描述都可以按长度排成一份清单，数学上称为可数。只保留能唯一指定实数的描述，这份清单仍然可数。实数却不可数，无法用这样的清单列尽。光在 0 到 1 之间，这些能被单独点名的数加在一起，总共也占不了一点长度。给名单上的第一个数盖一小段区间，第二段取第一段的一半，下一段再减半。只要把第一段取得足够短，整份名单都盖住以后，总长度还可以小于事先指定的任何正数。这就是测度为零。“所有实数”当然可以指代整个集合，这里的限制针对的是逐个指定的实数。这个限制本身谈不上美丑，却说明教材能逐个写出的数，在实数里只占多小的范围。</p>
+<p>回到给儿子整理的图谱，我最初停在“除数不能为 0”这一行，是因为它看起来破坏了四则运算的整齐。追下去之后，才发现要解释这行字，得交代乘法、分配律和逆运算的要求；要解释最简单的加法，又得交代自然数、后继和递归构造。再往外扩，每一类数都有各自的定义，每一种扩展都有想要保留的性质。</p>
+<p>这些细节都能讲出道理。可把它们全部补回去，那张图就不再只有几条干净的线和几个漂亮的等式了。它还得写满条件、约定、取舍，以及尚未解决的问题。<strong>我越是想把数学解释清楚，就越难觉得它美。</strong></p>
+</div><iframe src="/donate/?AliPayQR=/img/AliPayQR.png&amp;WeChatQR=/img/WeChatQR.png&amp;GitHub=undefined&amp;BTCQR=undefined&amp;BTCKEY=undefined&amp;PayPal=undefined" style="overflow-x:hidden; overflow-y:hidden; border:0xp none #fff; min-height:300px; width:100%;" frameborder="0" scrolling="no"></iframe><div><ul class="post-copyright"><li class="post-copyright-author"><strong>本文作者：</strong>johnsonlee</li><li class="post-copyright-link"><strong>本文链接：</strong><a href="/2026/11/28/math-is-not-beautiful/">https://johnsonlee.io/2026/11/28/math-is-not-beautiful/</a></li><li class="post-copyright-license"><strong>版权声明：</strong>著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。</li></ul></div><br><div class="tags"><a href="/tags/Math/">Math</a><a href="/tags/Axiom/">Axiom</a><a href="/tags/First-Principles/">First Principles</a><a href="/tags/Critical-Thinking/">Critical Thinking</a></div><div class="post-nav"><a class="pre" href="/2026/12/05/the-bitter-lesson-of-agentic-engineering/">Agentic 工程的苦涩教训</a><a class="next" href="/2026/11/01/software-engineer-as-labeling-engineer/">软件工程师的归宿——标注工程师</a></div><script type="text/javascript" id="diffblog-plugin-script" async="false" src="https://diff.blog/static/js/diffblog_plugin_v1.js"></script><script>document.getElementById("diffblog-plugin-script").addEventListener('load', () => {
+  DiffBlog('0jhfofmazizsde2k5pw64l8p2sy592xanbfvhtabsoy93kenap');
+});
+</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"数学一点也不美","datePublished":"2026-11-28T22:05:00.000Z","dateModified":"2026-11-28T22:05:00.000Z","author":{"@type":"Person","name":"Johnson Lee","url":"https://johnsonlee.io"},"publisher":{"@type":"Person","name":"Johnson Lee","url":"https://johnsonlee.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://johnsonlee.io/2026/11/28/math-is-not-beautiful/"},"description":"最近在给儿子整理数学知识图谱，从小学到高中，把每个知识点接到它所依赖的东西上。整理到除法，“除数不能为 0”这个条件让我停了下来。写程序这么多年，我当然知道要检查这个条件。这次追究它的来由时，我首先想到的是，除以 0，会不会是数学的一个 bug？ 一门以严密著称的学科，为什么连最基础的四则运算都要留下一个特例？这个限制到底来自哪里，学术上又有没有人研究过怎样让除以 0 也有意义？"}</script><div id="container"></div><link rel="preload" type="text/css" href="/libs/gitalk/1.7.2/gitalk.css" as="style" onload="this.rel=&quot;stylesheet&quot;"><script>(function() {
+  load(
+    '/libs/blueimp-md5/2.10.0/js/md5.js',
+    '/libs/gitalk/1.7.2/gitalk.min.js'
+  ).then(() => {
+    var gitalk = new Gitalk({
+      clientID: '80b7a03dd9cce611f9ff',
+      clientSecret: 'e3296e3d54d9da61d79ee7cf072fa7a1fb5eebc2',
+      repo: 'blog',
+      owner: 'johnsonlee',
+      admin: ['johnsonlee'],
+      id: md5(location.pathname.replace(/^\/en\/(\d{4}\/)/, '/$1').replace(/\.en\/$/, '/')),
+      distractionFreeMode: false
+    })
+    gitalk.render('container')
+  })
+})();</script></div></div></div><div class="pure-u-1-4 hidden_mid_and_down"><div id="sidebar"><div class="widget"><form class="search-form" action="//www.google.com/search" method="get" accept-charset="utf-8" target="_blank"><input type="text" name="q" maxlength="20" placeholder="Search"/><input type="hidden" name="sitesearch" value="https://johnsonlee.io"/></form></div><div class="widget"><div class="widget-title"><i class="fa fa-folder-o"> 分类</i></div><ul><li><a href="/categories/biology/">Biology (1)</a><ul style="padding:revert"></ul></li><li><a href="/categories/career/">Career (12)</a><ul style="padding:revert"></ul></li><li><a href="/categories/Cognitive-Science/">Cognitive Science (1)</a><ul style="padding:revert"></ul></li><li><a href="/categories/computer-science/">Computer Science (107)</a><ul style="padding:revert"><li><a href="/categories/computer-science/architecture-design/">Architecture Design (7)</a><ul style="padding:revert"></ul></li><li><a href="/categories/computer-science/cloud/">Cloud (1)</a><ul style="padding:revert"></ul></li><li><a href="/categories/computer-science/Engineering/">Engineering (1)</a><ul style="padding:revert"></ul></li><li><a href="/categories/computer-science/gradle/">Gradle (4)</a><ul style="padding:revert"></ul></li><li><a href="/categories/computer-science/graphics/">Graphics (2)</a><ul style="padding:revert"></ul></li><li><a href="/categories/computer-science/java/">Java (12)</a><ul style="padding:revert"></ul></li><li><a href="/categories/computer-science/kotlin/">Kotlin (7)</a><ul style="padding:revert"></ul></li><li><a href="/categories/computer-science/mobile/">Mobile (10)</a><ul style="padding:revert"><li><a href="/categories/computer-science/mobile/android/">Android (5)</a></li><li><a href="/categories/computer-science/mobile/flutter/">Flutter (1)</a></li></ul></li><li><a href="/categories/computer-science/observability/">Observability (2)</a><ul style="padding:revert"></ul></li><li><a href="/categories/computer-science/open-source/">Open Source (56)</a><ul style="padding:revert"><li><a href="/categories/computer-science/open-source/booster/">Booster (56)</a></li></ul></li><li><a href="/categories/computer-science/Programming/">Programming (2)</a><ul style="padding:revert"></ul></li></ul></li><li><a href="/categories/diy/">DIY (1)</a><ul style="padding:revert"></ul></li><li><a href="/categories/harness-engineering/">Harness Engineering (8)</a><ul style="padding:revert"></ul></li><li><a href="/categories/Independent-Thinking/">Independent Thinking (66)</a><ul style="padding:revert"></ul></li><li><a href="/categories/investing/">Investing (9)</a><ul style="padding:revert"></ul></li><li><a href="/categories/life/">Life (10)</a><ul style="padding:revert"></ul></li><li><a href="/categories/reading/">Reading (2)</a><ul style="padding:revert"></ul></li><li><a href="/categories/UI-UX/">UI/UX (1)</a><ul style="padding:revert"><li><a href="/categories/UI-UX/Design-System/">Design System (1)</a><ul style="padding:revert"></ul></li></ul></li></ul></div><div class="widget"><div class="widget-title"><i class="fa fa-star-o"> 标签</i></div><div class="tagcloud"><a href="/tags/Developer-Tools/" style="font-size: 15px;">Developer Tools</a> <a href="/tags/Dotfiles/" style="font-size: 15px;">Dotfiles</a> <a href="/tags/Claude-Code/" style="font-size: 15px;">Claude Code</a> <a href="/tags/Productivity/" style="font-size: 15px;">Productivity</a> <a href="/tags/AI/" style="font-size: 15px;">AI</a> <a href="/tags/Korea/" style="font-size: 15px;">Korea</a> <a href="/tags/Seoul/" style="font-size: 15px;">Seoul</a> <a href="/tags/Independent-Thinking/" style="font-size: 15px;">Independent Thinking</a> <a href="/tags/JVM/" style="font-size: 15px;">JVM</a> <a href="/tags/AI-PC/" style="font-size: 15px;">AI PC</a> <a href="/tags/Wintel/" style="font-size: 15px;">Wintel</a> <a href="/tags/NVIDIA/" style="font-size: 15px;">NVIDIA</a> <a href="/tags/Microsoft/" style="font-size: 15px;">Microsoft</a> <a href="/tags/Local-LLM/" style="font-size: 15px;">Local LLM</a> <a href="/tags/Token/" style="font-size: 15px;">Token</a> <a href="/tags/Gradle/" style="font-size: 15px;">Gradle</a> <a href="/tags/java-gradle-plugin/" style="font-size: 15px;">java-gradle-plugin</a> <a href="/tags/Agent/" style="font-size: 15px;">Agent</a> <a href="/tags/Claude/" style="font-size: 15px;">Claude</a> <a href="/tags/Career/" style="font-size: 15px;">Career</a> <a href="/tags/Agentic-Coding/" style="font-size: 15px;">Agentic Coding</a> <a href="/tags/TDD/" style="font-size: 15px;">TDD</a> <a href="/tags/Testing/" style="font-size: 15px;">Testing</a> <a href="/tags/Browser-Automation/" style="font-size: 15px;">Browser Automation</a> <a href="/tags/Puppeteer/" style="font-size: 15px;">Puppeteer</a> <a href="/tags/CDP/" style="font-size: 15px;">CDP</a> <a href="/tags/DOM/" style="font-size: 15px;">DOM</a> <a href="/tags/Web-Scraping/" style="font-size: 15px;">Web Scraping</a> <a href="/tags/Self-Reflection/" style="font-size: 15px;">Self-Reflection</a> <a href="/tags/Consciousness/" style="font-size: 15px;">Consciousness</a> <a href="/tags/Self-Reference/" style="font-size: 15px;">Self-Reference</a> <a href="/tags/LLM/" style="font-size: 15px;">LLM</a> <a href="/tags/Attention/" style="font-size: 15px;">Attention</a> <a href="/tags/Data-Center/" style="font-size: 15px;">Data Center</a> <a href="/tags/Infrastructure/" style="font-size: 15px;">Infrastructure</a> <a href="/tags/Bottleneck/" style="font-size: 15px;">Bottleneck</a> <a href="/tags/Gemini/" style="font-size: 15px;">Gemini</a> <a href="/tags/Alignment/" style="font-size: 15px;">Alignment</a> <a href="/tags/Communication/" style="font-size: 15px;">Communication</a> <a href="/tags/Investing/" style="font-size: 15px;">Investing</a> <a href="/tags/ROI/" style="font-size: 15px;">ROI</a> <a href="/tags/Big-Tech/" style="font-size: 15px;">Big Tech</a> <a href="/tags/Enterprise/" style="font-size: 15px;">Enterprise</a> <a href="/tags/Buddhism/" style="font-size: 15px;">Buddhism</a> <a href="/tags/Taoism/" style="font-size: 15px;">Taoism</a> <a href="/tags/Physics/" style="font-size: 15px;">Physics</a> <a href="/tags/Philosophy/" style="font-size: 15px;">Philosophy</a> <a href="/tags/Blog/" style="font-size: 15px;">Blog</a> <a href="/tags/Workflow/" style="font-size: 15px;">Workflow</a> <a href="/tags/Android/" style="font-size: 15px;">Android</a> <a href="/tags/Build/" style="font-size: 15px;">Build</a> <a href="/tags/Compiler/" style="font-size: 15px;">Compiler</a> <a href="/tags/Automation/" style="font-size: 15px;">Automation</a> <a href="/tags/iOS/" style="font-size: 15px;">iOS</a> <a href="/tags/Java/" style="font-size: 15px;">Java</a> <a href="/tags/Kotlin/" style="font-size: 15px;">Kotlin</a> <a href="/tags/ES5/" style="font-size: 15px;">ES5</a> <a href="/tags/ES6/" style="font-size: 15px;">ES6</a> <a href="/tags/JavaScript/" style="font-size: 15px;">JavaScript</a> <a href="/tags/Agentic-Engineering/" style="font-size: 15px;">Agentic Engineering</a> <a href="/tags/Harness-Engineering/" style="font-size: 15px;">Harness Engineering</a> <a href="/tags/Eval/" style="font-size: 15px;">Eval</a> <a href="/tags/Booster/" style="font-size: 15px;">Booster</a> <a href="/tags/Performance-Optimization/" style="font-size: 15px;">Performance Optimization</a> <a href="/tags/ReleaseNote/" style="font-size: 15px;">ReleaseNote</a> <a href="/tags/Evolution/" style="font-size: 15px;">Evolution</a> <a href="/tags/Cognitive-Boundary/" style="font-size: 15px;">Cognitive Boundary</a> <a href="/tags/Randomness/" style="font-size: 15px;">Randomness</a> <a href="/tags/Self-Evolution/" style="font-size: 15px;">Self-Evolution</a> <a href="/tags/Stock/" style="font-size: 15px;">Stock</a> <a href="/tags/ChatGPT/" style="font-size: 15px;">ChatGPT</a> <a href="/tags/Financial-Analysis/" style="font-size: 15px;">Financial Analysis</a> <a href="/tags/Model-Evaluation/" style="font-size: 15px;">Model Evaluation</a> <a href="/tags/UX/" style="font-size: 15px;">UX</a> <a href="/tags/Dimension-Hacking/" style="font-size: 15px;">Dimension Hacking</a> <a href="/tags/Compatibility/" style="font-size: 15px;">Compatibility</a> <a href="/tags/Lambda/" style="font-size: 15px;">Lambda</a> <a href="/tags/Education/" style="font-size: 15px;">Education</a> <a href="/tags/Economy/" style="font-size: 15px;">Economy</a> <a href="/tags/Future/" style="font-size: 15px;">Future</a> <a href="/tags/UBI/" style="font-size: 15px;">UBI</a> <a href="/tags/Product-Strategy/" style="font-size: 15px;">Product Strategy</a> <a href="/tags/Copilot/" style="font-size: 15px;">Copilot</a> <a href="/tags/Google/" style="font-size: 15px;">Google</a> <a href="/tags/Technology/" style="font-size: 15px;">Technology</a> <a href="/tags/Software-Engineering/" style="font-size: 15px;">Software Engineering</a> <a href="/tags/Product-Management/" style="font-size: 15px;">Product Management</a> <a href="/tags/Project-Management/" style="font-size: 15px;">Project Management</a> <a href="/tags/AI-Agent/" style="font-size: 15px;">AI Agent</a> <a href="/tags/Memory/" style="font-size: 15px;">Memory</a> <a href="/tags/Loop-Engineering/" style="font-size: 15px;">Loop Engineering</a> <a href="/tags/Architecture/" style="font-size: 15px;">Architecture</a> <a href="/tags/Prompt-Engineering/" style="font-size: 15px;">Prompt Engineering</a> <a href="/tags/AGP/" style="font-size: 15px;">AGP</a> <a href="/tags/Graphite/" style="font-size: 15px;">Graphite</a> <a href="/tags/MCP/" style="font-size: 15px;">MCP</a> <a href="/tags/Bytecode/" style="font-size: 15px;">Bytecode</a> <a href="/tags/Static-Analysis/" style="font-size: 15px;">Static Analysis</a> <a href="/tags/Ground-Truth/" style="font-size: 15px;">Ground Truth</a> <a href="/tags/Codex/" style="font-size: 15px;">Codex</a></div></div><div class="widget"><div class="widget-title"><i class="fa fa-file-o"> 最近文章</i></div><ul class="post-list"><li class="post-list-item"><a class="post-list-link" href="/2026/12/05/the-bitter-lesson-of-agentic-engineering/">Agentic 工程的苦涩教训</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/12/05/the-bitter-lesson-of-agentic-engineering.en/">The Bitter Lesson of Agentic Engineering</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/11/28/math-is-not-beautiful.en/">Math Isn't Beautiful</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/11/28/math-is-not-beautiful/">数学一点也不美</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/11/01/software-engineer-as-labeling-engineer/">软件工程师的归宿——标注工程师</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/11/01/software-engineer-as-labeling-engineer.en/">The destination of software engineers—labeling engineers</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/10/29/what-agent-workflow-needs-is-a-programmable-sandbox.en/">What Agent Workflows Need Is a Programmable Sandbox</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/10/29/what-agent-workflow-needs-is-a-programmable-sandbox/">Agent 工作流需要的是可编程沙盒</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/10/09/at-the-crest-of-another-wave.en/">At the Crest of Another Wave</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/10/09/at-the-crest-of-another-wave/">再立浪潮之巅</a></li></ul></div><div class="widget"><div class="widget-title"><i class="fa fa-external-link"> 友情链接</i></div><ul></ul><a href="https://github.com/johnsonlee" title="GitHub" target="_blank">GitHub</a></div></div></div><div class="pure-u-1 pure-u-md-3-4"><div id="footer">Copyright © 2026 <a href="/." rel="nofollow">Johnson Lee.</a> Powered by<a rel="nofollow" target="_blank" href="https://hexo.io"> Hexo.</a><a rel="nofollow" target="_blank" href="https://github.com/tufu9441/maupassant-hexo"> Theme</a> by<a rel="nofollow" target="_blank" href="https://github.com/pagecho"> Cho.</a></div></div></div><a class="show" id="rocket" href="#top"></a><script>(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+ga('create','UA-154930895-1','auto');ga('send','pageview');
+</script><script>var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.async = 1;
+  hm.src = 'https://hm.baidu.com/hm.js?' + 'bceb83a2d24731111cbcf93ac3960952';
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script><script>load('/libs/viz/2.1.2/viz.js').then(() => {
+  let graphs = document.querySelectorAll('.graphviz')
+
+  if (graphs.length > 0) {
+    for (let graph of graphs) {
+      let svg = undefined;
+      try {
+        svg = Viz(graph.textContent.replaceAll('–', '--'), 'svg');
+      } catch(e) {
+        svg = `<pre class="error">${e}</pre>`;
+      }
+      graph.outerHTML = svg;
+    }
+  }
+});
+</script><script>load('/libs/jquery/3.4.0/jquery.min.js').then(() => {
+  load(
+    '/js/search.js',
+    '/js/share.js',
+    '/js/smartresize.js',
+    '/js/totop.js'
+  ).then(() => {
+    load('/js/codeblock-resizer.js').then(() => {});
+    ('function' == typeof setupSearch) && setupSearch();
+  });
+});</script></div></body></html>

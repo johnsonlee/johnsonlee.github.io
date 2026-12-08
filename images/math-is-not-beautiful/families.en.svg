@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="346" viewBox="0 0 660 346" xml:lang="en" role="img" aria-labelledby="title desc">
+<title id="title">Four nested number sets</title><desc id="desc">Each box contains the boxes inside it. Zero, one and two are natural numbers. Minus three is an integer, one half is rational, and the square root of two is real.</desc>
+<rect width="660" height="346" fill="#fbf9ef"/>
+<g font-family="Helvetica Neue, PingFang SC, Arial, sans-serif" fill="#18362e">
+<rect x="14" y="14" width="632" height="318" rx="10" stroke="#748d7e" stroke-width="2" fill="#fbf6e9"/>
+<text x="33" y="59" font-size="32" font-family="STIX Two Math, Cambria Math, Apple Symbols, sans-serif">ℝ</text>
+<text x="78" y="57" font-weight="600" font-size="24">Real numbers</text>
+<text x="627" y="58" text-anchor="end" fill="#116658" font-size="26">√2</text>
+<rect x="34" y="86" width="592" height="234" rx="10" stroke="#748d7e" stroke-width="2" fill="#f3f3e5"/>
+<text x="53" y="131" font-size="32" font-family="STIX Two Math, Cambria Math, Apple Symbols, sans-serif">ℚ</text>
+<text x="98" y="129" font-weight="600" font-size="24">Rational numbers</text>
+<text x="607" y="130" text-anchor="end" fill="#116658" font-size="26">1/2</text>
+<rect x="54" y="158" width="552" height="146" rx="10" stroke="#748d7e" stroke-width="2" fill="#e8eee1"/>
+<text x="73" y="203" font-size="32" font-family="STIX Two Math, Cambria Math, Apple Symbols, sans-serif">ℤ</text>
+<text x="118" y="201" font-weight="600" font-size="24">Integers</text>
+<text x="587" y="202" text-anchor="end" fill="#116658" font-size="26">−3</text>
+<rect x="74" y="230" width="512" height="62" rx="10" stroke="#748d7e" stroke-width="2" fill="#dbeadd"/>
+<text x="93" y="275" font-size="32" font-family="STIX Two Math, Cambria Math, Apple Symbols, sans-serif">ℕ</text>
+<text x="138" y="273" font-weight="600" font-size="24">Natural numbers</text>
+<text x="567" y="274" text-anchor="end" fill="#116658" font-size="26">0, 1, 2, …</text>
+</g></svg>

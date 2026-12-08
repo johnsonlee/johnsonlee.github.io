@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="840.0" viewBox="0 0 1080 840.0" role="img" aria-labelledby="title"><title id="title">阶段内的监督、生成与选择</title><defs><filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity=".07"/></filter>
+<marker id="autopilot-stage-loop-arrow-b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1e40af"/></marker>
+<marker id="autopilot-stage-loop-arrow-p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5b21b6"/></marker>
+<marker id="autopilot-stage-loop-arrow-g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#065f46"/></marker>
+<marker id="autopilot-stage-loop-arrow-h" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c2d12"/></marker>
+</defs>
+<rect width="1080" height="840.0" fill="white"/>
+<g font-family="Arial, PingFang SC, sans-serif">
+<rect id="c0" x="72" y="72" width="936" height="624" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text data-owner="" x="120" y="128" text-anchor="start" font-size="22.0" font-weight="600" fill="#5b21b6">Outer Agent</text>
+<rect id="c1" x="120" y="160" width="464" height="488" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text data-owner="" x="160" y="216" text-anchor="start" font-size="22.0" font-weight="600" fill="#1e40af">Inner Agent</text>
+<rect id="n0" x="160" y="390" width="152" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n0" x="236.0" y="441.0" text-anchor="middle" font-size="20.0" font-weight="600" fill="#1e40af">Prompt</text>
+<rect id="n1" x="392" y="264" width="152" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n1" x="468.0" y="315.0" text-anchor="middle" font-size="20.0" font-weight="600" fill="#1e40af">Model A</text>
+<rect id="n2" x="392" y="390" width="152" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n2" x="468.0" y="441.0" text-anchor="middle" font-size="20.0" font-weight="600" fill="#1e40af">Model B</text>
+<rect id="n3" x="392" y="516" width="152" height="88" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n3" x="468.0" y="567.0" text-anchor="middle" font-size="20.0" font-weight="600" fill="#1e40af">Model …</text>
+<path data-edge="1" d="M236 390 L236 308 L392 308" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-loop-arrow-b)"/>
+<path data-edge="2" d="M312 434 L392 434" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-loop-arrow-b)"/>
+<path data-edge="3" d="M236 478 L236 560 L392 560" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-loop-arrow-b)"/>
+<rect id="n4" x="704" y="378" width="264" height="112" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+<text data-owner="n4" x="836.0" y="427.0" text-anchor="middle" font-size="20.0" font-weight="600" fill="#065f46">最佳产物</text>
+<text data-owner="n4" x="836.0" y="453.0" text-anchor="middle" font-size="18.5" font-weight="400" fill="#64748b">structure × coverage</text>
+<path data-edge="4" d="M544 308 L836 308 L836 378" fill="none" stroke="#065f46" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-loop-arrow-g)"/>
+<path data-edge="5" d="M544 434 L704 434" fill="none" stroke="#065f46" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-loop-arrow-g)"/>
+<path data-edge="6" d="M544 560 L836 560 L836 490" fill="none" stroke="#065f46" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-loop-arrow-g)"/>
+<path data-edge="7" d="M704 402 L584 402" fill="none" stroke="#5b21b6" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-loop-arrow-p)"/>
+<text data-owner="" x="644" y="383" text-anchor="middle" font-size="18.5" font-weight="400" fill="#64748b">修正</text>
+<g id="legend">
+<rect data-legend="1" x="194.5" y="749.0" width="18.0" height="18.0" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<text data-owner="" x="224.5" y="764.0" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">执行</text>
+<rect data-legend="1" x="506.5" y="749.0" width="18.0" height="18.0" rx="4" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text data-owner="" x="536.5" y="764.0" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">监督</text>
+<rect data-legend="1" x="818.5" y="749.0" width="18.0" height="18.0" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+<text data-owner="" x="848.5" y="764.0" text-anchor="start" font-size="18.5" font-weight="400" fill="#64748b">评估</text>
+</g>
+</g></svg>

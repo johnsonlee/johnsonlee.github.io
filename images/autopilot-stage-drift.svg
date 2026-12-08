@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title"><title id="title">交接处的 Drift 与交付分工</title><defs>
+<marker id="autopilot-stage-drift-arrow-b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1e40af" /></marker>
+<marker id="autopilot-stage-drift-arrow-h" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c2d12" /></marker>
+</defs><rect width="1200" height="400" fill="white" />
+<g font-family="Arial, PingFang SC, sans-serif">
+<rect id="n0" x="72.0000" y="140" width="97.4414" height="56" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" />
+<text data-owner="n0" x="120.7207" y="175" text-anchor="middle" font-size="20" font-weight="600" fill="#475569">Ticket</text>
+<rect id="n1" x="226.0436" y="140" width="94.4629" height="56" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+<text data-owner="n1" x="273.2751" y="175" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">SPEC</text>
+<rect id="n2" x="377.1087" y="140" width="94.4434" height="56" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+<text data-owner="n2" x="424.3304" y="175" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">PLAN</text>
+<rect id="n3" x="528.1543" y="140" width="87.7734" height="56" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+<text data-owner="n3" x="572.0410" y="175" text-anchor="middle" font-size="20" font-weight="600" fill="#1e40af">IMPL</text>
+<rect id="n4" x="672.5299" y="140" width="67.7832" height="56" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" />
+<text data-owner="n4" x="706.4215" y="175" text-anchor="middle" font-size="20" font-weight="600" fill="#475569">PR</text>
+<rect id="n5" x="796.9154" y="140" width="70.0000" height="56" rx="12" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" />
+<text data-owner="n5" x="831.9154" y="175" text-anchor="middle" font-size="20" font-weight="600" fill="#7c2d12">QA</text>
+<rect id="n6" x="923.5176" y="140" width="204.4824" height="56" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" />
+<text data-owner="n6" x="1025.7588" y="175" text-anchor="middle" font-size="20" font-weight="600" fill="#475569">Ready for Deploy</text>
+<path data-edge="1" d="M169.4414 168 L226.0436 168" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-drift-arrow-b)" />
+<path data-edge="2" d="M320.5065 168 L377.1087 168" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-drift-arrow-b)" />
+<path data-edge="3" d="M471.5521 168 L528.1543 168" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-drift-arrow-b)" />
+<path data-edge="4" d="M615.9277 168 L672.5299 168" fill="none" stroke="#1e40af" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-drift-arrow-b)" />
+<path data-edge="5" d="M740.3132 168 L796.9154 168" fill="none" stroke="#7c2d12" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-drift-arrow-h)" />
+<path data-edge="6" d="M866.9154 168 L923.5176 168" fill="none" stroke="#7c2d12" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-drift-arrow-h)" />
+<path data-edge="7" d="M831.9154 196 L831.9154 234 Q831.9154 244 821.9154 244 L582.0410 244 Q572.0410 244 572.0410 234 L572.0410 196" fill="none" stroke="#7c2d12" stroke-width="2.25" vector-effect="non-scaling-stroke" marker-end="url(#autopilot-stage-drift-arrow-h)" />
+<text data-owner="" x="701.9782" y="232" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">修 bug</text>
+<text data-owner="" x="72.0000" y="88" text-anchor="start" font-size="16" font-weight="400" fill="#64748b">示意</text>
+<text data-owner="" x="120.7207" y="112" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">100%</text>
+<text data-owner="" x="197.7425" y="148" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">× 0.9</text>
+<text data-owner="" x="197.7425" y="196" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">90%</text>
+<text data-owner="" x="348.8076" y="148" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">× 0.9</text>
+<text data-owner="" x="348.8076" y="196" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">81%</text>
+<text data-owner="" x="499.8532" y="148" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">× 0.9</text>
+<text data-owner="" x="499.8532" y="196" text-anchor="middle" font-size="16" font-weight="400" fill="#64748b">≈73%</text>
+<g id="legend"><rect data-legend="1" x="195.33203125" y="312" width="16" height="16" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" /><text data-owner="" x="223.33203125" y="325" text-anchor="start" font-size="16" font-weight="400" fill="#64748b">输入 / 结果</text><rect data-legend="1" x="530.87109375" y="312" width="16" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" /><text data-owner="" x="558.87109375" y="325" text-anchor="start" font-size="16" font-weight="400" fill="#64748b">Agent 自动完成</text><rect data-legend="1" x="906.0" y="312" width="16" height="16" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.8" /><text data-owner="" x="934.0" y="325" text-anchor="start" font-size="16" font-weight="400" fill="#64748b">人工完成</text></g></g></svg>
