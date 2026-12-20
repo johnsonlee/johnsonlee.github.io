@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="346" viewBox="0 0 660 346" xml:lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">四个数集的包含关系</title><desc id="desc">每个外框都包含里面的数集。零、一、二是自然数，负三是整数，二分之一是有理数，根号二是实数。</desc>
+<rect width="660" height="346" fill="#fbf9ef"/>
+<g font-family="Helvetica Neue, PingFang SC, Arial, sans-serif" fill="#18362e">
+<rect x="14" y="14" width="632" height="318" rx="10" stroke="#748d7e" stroke-width="2" fill="#fbf6e9"/>
+<text x="33" y="59" font-size="32" font-family="STIX Two Math, Cambria Math, Apple Symbols, sans-serif">ℝ</text>
+<text x="78" y="57" font-weight="600" font-size="24">实数</text>
+<text x="627" y="58" text-anchor="end" fill="#116658" font-size="26">√2</text>
+<rect x="34" y="86" width="592" height="234" rx="10" stroke="#748d7e" stroke-width="2" fill="#f3f3e5"/>
+<text x="53" y="131" font-size="32" font-family="STIX Two Math, Cambria Math, Apple Symbols, sans-serif">ℚ</text>
+<text x="98" y="129" font-weight="600" font-size="24">有理数</text>
+<text x="607" y="130" text-anchor="end" fill="#116658" font-size="26">1/2</text>
+<rect x="54" y="158" width="552" height="146" rx="10" stroke="#748d7e" stroke-width="2" fill="#e8eee1"/>
+<text x="73" y="203" font-size="32" font-family="STIX Two Math, Cambria Math, Apple Symbols, sans-serif">ℤ</text>
+<text x="118" y="201" font-weight="600" font-size="24">整数</text>
+<text x="587" y="202" text-anchor="end" fill="#116658" font-size="26">−3</text>
+<rect x="74" y="230" width="512" height="62" rx="10" stroke="#748d7e" stroke-width="2" fill="#dbeadd"/>
+<text x="93" y="275" font-size="32" font-family="STIX Two Math, Cambria Math, Apple Symbols, sans-serif">ℕ</text>
+<text x="138" y="273" font-weight="600" font-size="24">自然数</text>
+<text x="567" y="274" text-anchor="end" fill="#116658" font-size="26">0, 1, 2, …</text>
+</g></svg>

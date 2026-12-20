@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 395" width="660" height="395" xml:lang="zh-CN" role="img" aria-labelledby="title desc"><title id="title">同一串数的两种距离</title><desc id="desc">一、三、九、二十七到零的通常距离逐次乘三，三进距离逐次除以三。</desc><defs><marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18362e"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#116658"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#973e22"/></marker></defs><rect width="660" height="395" fill="#fbf9ef"/><g font-family="Helvetica Neue, PingFang SC, Arial, sans-serif">
+<text x="29" y="39" font-size="23" text-anchor="start" fill="#18362e" font-weight="650">到 0 的距离（对数刻度）</text>
+<line x1="94" y1="83" x2="447" y2="83" stroke="#c1c9be" stroke-width="2"/>
+<text x="79" y="91" font-size="23" text-anchor="end" fill="#18362e" font-weight="400">27</text>
+<line x1="94" y1="118" x2="447" y2="118" stroke="#c1c9be" stroke-width="2"/>
+<text x="79" y="126" font-size="23" text-anchor="end" fill="#18362e" font-weight="400">9</text>
+<line x1="94" y1="153" x2="447" y2="153" stroke="#c1c9be" stroke-width="2"/>
+<text x="79" y="161" font-size="23" text-anchor="end" fill="#18362e" font-weight="400">3</text>
+<line x1="94" y1="188" x2="447" y2="188" stroke="#c1c9be" stroke-width="2"/>
+<text x="79" y="196" font-size="23" text-anchor="end" fill="#18362e" font-weight="400">1</text>
+<line x1="94" y1="223" x2="447" y2="223" stroke="#c1c9be" stroke-width="2"/>
+<text x="79" y="231" font-size="23" text-anchor="end" fill="#18362e" font-weight="400">1/3</text>
+<line x1="94" y1="258" x2="447" y2="258" stroke="#c1c9be" stroke-width="2"/>
+<text x="79" y="266" font-size="23" text-anchor="end" fill="#18362e" font-weight="400">1/9</text>
+<line x1="94" y1="293" x2="447" y2="293" stroke="#c1c9be" stroke-width="2"/>
+<text x="79" y="301" font-size="23" text-anchor="end" fill="#18362e" font-weight="400">1/27</text>
+<line x1="106" y1="83" x2="106" y2="301" stroke="#c1c9be" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="106" y="333" font-size="24" text-anchor="middle" fill="#18362e" font-weight="400">1</text>
+<line x1="215" y1="83" x2="215" y2="301" stroke="#c1c9be" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="215" y="333" font-size="24" text-anchor="middle" fill="#18362e" font-weight="400">3</text>
+<line x1="324" y1="83" x2="324" y2="301" stroke="#c1c9be" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="324" y="333" font-size="24" text-anchor="middle" fill="#18362e" font-weight="400">9</text>
+<line x1="433" y1="83" x2="433" y2="301" stroke="#c1c9be" stroke-width="1" stroke-dasharray="5 6"/>
+<text x="433" y="333" font-size="24" text-anchor="middle" fill="#18362e" font-weight="400">27</text>
+<line x1="106" y1="188" x2="433" y2="83" stroke="#973e22" stroke-width="3"/>
+<line x1="106" y1="188" x2="433" y2="293" stroke="#116658" stroke-width="3"/>
+<circle cx="106" cy="188" r="5" fill="#973e22"/>
+<circle cx="106" cy="188" r="5" fill="#116658"/>
+<circle cx="215" cy="153" r="5" fill="#973e22"/>
+<circle cx="215" cy="223" r="5" fill="#116658"/>
+<circle cx="324" cy="118" r="5" fill="#973e22"/>
+<circle cx="324" cy="258" r="5" fill="#116658"/>
+<circle cx="433" cy="83" r="5" fill="#973e22"/>
+<circle cx="433" cy="293" r="5" fill="#116658"/>
+<text x="458" y="90" font-size="22" text-anchor="start" fill="#973e22" font-weight="650">通常距离</text>
+<text x="458" y="300" font-size="22" text-anchor="start" fill="#116658" font-weight="650">3 进距离</text>
+<text x="273" y="373" font-size="22" text-anchor="middle" fill="#18362e" font-weight="400">取同一个数 x = 3ⁿ</text></g></svg>

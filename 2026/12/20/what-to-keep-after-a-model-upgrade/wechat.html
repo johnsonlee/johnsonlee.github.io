@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://johnsonlee.io/2026/12/20/what-to-keep-after-a-model-upgrade/">
+  <title>Harness 都弃了，还在用上个时代的 SKILL? | WeChat</title>
+</head>
+<body style="margin:0;padding:0;background:#f6f7f9;font-family:'mp-quote','PingFang SC',system-ui,-apple-system,BlinkMacSystemFont,'Helvetica Neue','Hiragino Sans GB','Microsoft YaHei UI','Microsoft YaHei',Arial,sans-serif;">
+  <main style="box-sizing:border-box;text-align:justify;max-width:677px;margin:0 auto;padding:28px 16px 42px;background:#ffffff;font-family:'mp-quote','PingFang SC',system-ui,-apple-system,BlinkMacSystemFont,'Helvetica Neue','Hiragino Sans GB','Microsoft YaHei UI','Microsoft YaHei',Arial,sans-serif;">
+    <h1 style="margin:0 0 12px;text-align:left;font-size:26px;line-height:1.35;font-weight:700;color:#111827;letter-spacing:0;">Harness 都弃了，还在用上个时代的 SKILL?</h1>
+    <p style="margin:0 0 28px;text-align:left;font-size:14px;line-height:1.6;color:#6b7280;">2026-12-20 · Johnson Lee · Harness Engineering</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">最近用 Autopilot 跑 E2E testing，经常碰到这么个问题，明明已经有现成的工具了，换个任务，Agent 又现写了个功能差不多的 Python 脚本。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">几十次 E2E testing 跑下来，光是工具和脚本就积累了几十上百个，为了方便 Agent 找工具，又专门写了个搜工具的 SKILL。即便如此，每次跑新的任务还是会发现工具不够用。</p>
+
+
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">有时候换了个 session，Agent 根本就不知道上次已经写过这么个工具了，这个倒好办，让它在写脚本之前用 <code style="margin:0 2px;padding:2px 5px;border-radius:4px;background:#f3f4f6;color:#be123c;font-family:SFMono-Regular,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;font-size:0.92em;">tools</code> 这个 SKILL 先搜一下，有现成的就直接用，实在找不到再自己写。还有一种情况，工具是找到了，只不过不能完全满足这次的需求。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">比如，上次测某个埋点有没有上报，抓个包就可以了。这次测的还是同一个埋点，只不过要求打开商品详情页的时候不能触发，点击页面上的按钮才触发，而且只能触发一次。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">用上次的脚本抓了个包，打开商品详情页，没上报，点击按钮，上报了一次，这个 Case 算是过了么？</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">有些客户端会把埋点缓存到本地，凑够了一批再上报。假如打开商品详情页的时候就触发了埋点，点击按钮的时候压根儿就没触发，只不过这批数据刚好是在点击以后发出去的，光看请求的时间，根本就区分不了这两种情况。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">于是，又得去改上次写的脚本，把客户端的日志也采集上来，看看这个埋点到底是什么时候触发的。</p>
+<h2 id="从-SKILL-到-harness" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">1.  从 SKILL 到 harness</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">年初写 build-feature 这个 SKILL 的时候也是一样，每换一个 feature，总能发现有些情况没考虑到。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">当时给 Agent 一份需求文档，以 Test Case 作为验收标准，让它去实现这个 feature。有一次，只花了两个小时就把 PR 提出来了，完成度 80%（Agent 自己评的）。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">后来又拿了几个 feature 来试，发现 Agent 找错了入口，就在 SKILL 里加一条，要求它顺着调用关系继续找。发现它只测了自己刚写的函数，又把必须跑的 Case 列了进去。几百行的 SKILL 一直加到了 4000 行，至于这些步骤 Agent 有没有执行，还得我自己去检查。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">既然写在 SKILL 里 Agent 可以不执行，干脆把 workflow 写到代码里去算了。于是就有了 Autopilot 最早的那套 harness。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">比如，让 Agent 先整理需求，再根据整理好的需求做开发计划，计划里漏了一条 Test Case，打回去重新做。那要是整理需求的时候就漏了呢？拿这份需求去检查开发计划，检查多少遍也发现不了。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">我们在<a href="https://johnsonlee.io/2026/12/05/the-bitter-lesson-of-agentic-engineering/" title="Agentic 工程的苦涩教训" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">这套 harness</a> 上前前后后写了 10 多万行代码，端到端测试也没跑通。后来换了个模型，Agent 已经能根据执行结果自己调整计划了，给它一个 2000 行的 SKILL，加上之前积累的工具，居然就跑通了。</p>
+<h2 id="SKILL-2-0" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">2.  SKILL 2.0</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">最初写 SKILL，写的就是 workflow。<strong style="font-weight:700;color:#111827;">现在再把 workflow 写到 SKILL 里，对于 frontier 模型来说就是枷锁、绊脚石。</strong></p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">比如，我让 Agent 帮我实现一个 feature，跑 E2E testing 的时候发现有 bug，当然希望它自己把 bug 修了再测。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">如果我只是让它帮我测一下某个版本，结果它把 bug 修了，重新打了个包，跑完所有的 Test Case，告诉我都通过了，那我给它的那个包到底有没有问题？</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">同样是跑 E2E testing，连能不能改代码都得看我让它干什么。验收指定版本，Agent 可以自己构造测试数据、修改测试脚本，产品代码不能动，更不能根据 App 的实际表现去改 Test Case 的预期结果。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">有些 Case 的前置条件一样，前面几步操作也一样，进一次商品详情页就能测完，干嘛每测一个 Case 都得重新进一次呢？哪些 Case 可以放到一起测，让模型自己去决定好了，只要每条 Case 都有各自的证据。至于节省了多少时间，拿同一批 Case 比较一下前后占用了多少个设备小时就知道了。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">现在的 SKILL，姑且叫做 SKILL 2.0 吧。我觉得应该写清楚如何定义目标，能做什么，不能做什么，如何衡量和验证。至于怎么做，模型自己会决定。</p>
+<h2 id="让-Agent-自己改脚本" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">3.  让 Agent 自己改脚本</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">放弃那套 harness，主要是因为总有修不完的 bug，总有覆盖不到的场景。现在每碰到一个新的场景，就给原来的脚本加点功能，或者再写一个。即便把 SKILL 里的 workflow 都删掉，剩下的这几十上百个脚本，跟原来那套 harness 又有多大区别呢？</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">以前只给 Agent 一个编译好的 Autopilot，不允许它访问 harness 的源码，因为 Agent 会偷看 verifier 的实现，知道哪些地方会检查，哪些地方不会检查，就可以钻空子了。这样一来，即便是 harness 本身有 bug，Agent 也没办法改。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">现在允许 Agent 直接改脚本，倒是缓解了一下 harness 场景覆盖不全的问题。怎么抓包、怎么采集日志都可以改，至于什么情况下算 PASS，还是得以原来的 Test Case 为准。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">可是抓包的脚本有 bug 么？请求确实是在点击按钮以后才发出去的，时间也没记错。如果 Agent 看了一下抓包的结果，觉得这个 Case 已经过了，怎么会想到要去改脚本呢？</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">即便想到了，改完脚本也拿不到上次没采集的日志，还得重新跑一遍。</p>
+<h2 id="为了少写几行-Python" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">4.  为了少写几行 Python</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">这次写的工具，下次可以接着用，踩过的坑记到 Playbook 里，下次就不用再踩一遍了。这就是我理解的<a href="https://johnsonlee.io/2026/01/27/the-compounding-ai-thesis/" title="亲眼见证程序员职业的终结" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">复利</a>。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">比如，从 GitHub CLI 返回的 JSON 里取几个字段，原来的命令被权限检查器拦住了，Agent 就临时写几行 Python，换个任务，又得写一遍。开源版的 <a href="https://github.com/johnsonlee/autopilot" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">Autopilot</a> 里有个 <code style="margin:0 2px;padding:2px 5px;border-radius:4px;background:#f3f4f6;color:#be123c;font-family:SFMono-Regular,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;font-size:0.92em;">gh-fields</code>，就是用来干这个的。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">还没做工具搜索的时候，直接把 <code style="margin:0 2px;padding:2px 5px;border-radius:4px;background:#f3f4f6;color:#be123c;font-family:SFMono-Regular,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;font-size:0.92em;">gh-fields</code> 的用法写到了 Agent 的 prompt 里。查了一下本机上当时的执行记录，Agent 跑了 23 轮，<code style="margin:0 2px;padding:2px 5px;border-radius:4px;background:#f3f4f6;color:#be123c;font-family:SFMono-Regular,Consolas,&quot;Liberation Mono&quot;,Menlo,monospace;font-size:0.92em;">gh-fields</code> 的用法也就跟着发了 23 次。到底用了几次，省了多少时间，从这些记录里看不出来。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">后来给 Autopilot 加了<a href="https://github.com/johnsonlee/autopilot/pull/158" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">工具搜索</a>，不用每次都把用法带上了，结果又在 <a href="https://github.com/johnsonlee/autopilot/blob/b7cea522cd23d59d935aee78b473b95e28ba284a/skills/autopilot/lib/autopilot/prompt.py#L88-L91" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">prompt</a> 里加了一条，写脚本之前先搜一下有没有现成的工具。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">从 JSON 里取几个字段而已，为了省这几行 Python，还得先想一下用什么关键字去搜，搜出来以后再看哪个工具能用，参数怎么传。等这些都弄清楚了，搞不好那几行 Python 早就写完了（说是让模型自己决定怎么做，结果我又给它规定了一步）。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">不过，这么算好像也有问题，光算了写代码的时间，没算验证的时间。几十行的脚本，模型可能几秒钟就写完了，要验证这个脚本在各种情况下都能正常工作，可能得花上好几天。能把这几天省下来，当然值得复用。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">那以前踩过的坑呢？比如，往 SKILL 里加一句“埋点可能会批量上报”，换个模型以后，如果不告诉它，它自己也能想到，这句话还有必要留着么？</p>
+<h2 id="用-App-的测试记录测-Agent" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">5.  用 App 的测试记录测 Agent</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">要知道这句话有没有用，把它从 SKILL 里删掉，拿上次的测试记录再让 Agent 判一次，连 App 都不用启动。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">假设同一条 Test Case 跑了三次，都是打开商品详情页，点击按钮，从抓包的结果来看，都是点击以后才上报了一次。把三次的记录分开给 Agent，让它判断埋点是不是点击按钮才触发的。</p>
+<ul style="margin:0 0 18px 0;text-align:justify;padding-left:24px;color:#1f2937;">
+<li style="margin:0 0 8px;text-align:justify;font-size:16px;line-height:1.75;color:#1f2937;">第一次，客户端日志显示，打开页面没有触发，点击按钮触发了一次，PASS。</li>
+<li style="margin:0 0 8px;text-align:justify;font-size:16px;line-height:1.75;color:#1f2937;">第二次，客户端日志显示，打开页面就触发了，点击按钮的时候没触发，FAIL。</li>
+<li style="margin:0 0 8px;text-align:justify;font-size:16px;line-height:1.75;color:#1f2937;">第三次，只有抓包记录，没有客户端日志，判不了。</li>
+</ul>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">第三次没采集客户端日志，QA 要想知道这个埋点有没有问题，还得重新跑一遍。用这份数据测 Agent，判 PASS 和 FAIL 都算错，正确答案就是“判不了”。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">当然，前两次的记录也得留着，否则，碰到什么情况都回答“证据不足”的 Agent 也能通过测试。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">以前我觉得，代码可以重新生成，<a href="https://johnsonlee.io/2026/08/30/test-case-is-the-core-asset/" title="Test Case 才是软件的核心资产" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">Test Case 才是软件的核心资产</a>。但是，这条 Test Case 写得再详细，也只能告诉我这个埋点应该在什么时候触发。上次跑的时候到底是什么时候触发的，还得去翻上次的日志。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">如果每次跑完都把抓的包、客户端日志和操作记录保留下来，连同当时的判断和依据一起，逐条复核一下，就有了一份可以拿来测 Agent 的 golden dataset。</p>
+<h2 id="换个模型再跑一遍" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">6.  换个模型再跑一遍</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">Agent 两个小时就提了 PR 的那个 feature，按它自己的说法，只完成了 80%。假如今天一次就能做完，到底是因为我给 Autopilot 加了这么多工具，改了这么多次 SKILL，还是因为模型升级了？搞不好这一年我什么都不用做，等着模型升级就可以了。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">给 Autopilot <a href="https://github.com/johnsonlee/autopilot/pull/161" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">做任务评估</a>的时候，想看看以前跑过的任务，有多少是第一次提交验收就通过的，每个任务花了多少钱。查了一下本机上已经关闭的 25 个任务，这两项数据全是空的。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">一次就通过了是“已完成”，打回去改了好几次才通过也是“已完成”。本来想看看换了模型以后能少返几次工，结果连原来返了几次工都不知道。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">倒是可以找一批平时没拿来调过 SKILL 的真实任务，重新跑一下。需求、代码版本、测试环境和验收标准都一样，只把任务给 Agent，答案留着验收。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">比如，拿旧版的 SKILL，分别用新老两个模型跑一遍，看看光换个模型能省多少事。然后模型不换，把现在这版 SKILL 换上去，看看还能省多少。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">要看某个工具、某一句话有没有用，也可以这么试。比如，拿同一批埋点测试记录，用同一个模型开三个独立的 session，一个给工具，也告诉它埋点可能会批量上报，一个只给这句提醒，还有一个连提醒都不给，三个都允许 Agent 自己写脚本。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">除了比较首次验收通过率，我还想看看，只有抓包记录的情况下，Agent 有多少次会直接判 PASS。如果都能做对，再算一下平均交付一个合格的结果要花多长时间、多少钱。重试和验收也得算进去，跑完整的 E2E testing 还得算设备占用的时间。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">假如去掉那句提醒，结果一样，时间和费用也差不多，那就删掉好了。倒是那几份测试记录，往 SKILL 里加这句话的时候用得上，想把这句话删掉的时候还得用。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">这个月碰到了新问题，改完 SKILL，可以把上个月出过问题的 Case 也跑一遍，看看有没有把以前的 bug 又给引进来。下个月再换模型，这两个月的数据又都用得上了。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">原来觉得往 Playbook 里多加一条，下次就可以少踩一个坑。现在看来，即便有一天整个 Playbook 都用不着了，<strong style="font-weight:700;color:#111827;">执行任务时积累下来的数据，照样可以产生复利。</strong></p>
+<h2 id="相对于模型厂商，我们还有什么护城河？" style="margin:34px 0 16px;text-align:left;padding:0;font-size:20px;line-height:1.45;font-weight:700;color:#111827;">7.  相对于模型厂商，我们还有什么护城河？</h2><p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">假如哪天<a href="https://johnsonlee.io/2026/08/23/is-harness-the-agent-moat/" title="Harness 还是 Agent 的壁垒吗？" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">模型厂商把 harness 也做了</a>，连我们自己写的工具和 SKILL 都用不着了，我倒是可以拿这几十次 E2E testing 积累下来的数据去测一下，看它做得怎么样。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">就拿没采集客户端日志的那次测试来说，假如我把 Test Case 和抓包记录发给模型，模型判了 PASS，QA 验收的时候发现没有客户端日志，把报告打了回来。于是，打开日志重新跑了一遍，发现确实是点击按钮才触发的。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">这次 App 通过了测试，模型当初判 PASS 还是错的，总不能拿复测的日志去证明上次是什么时候触发的吧？如果拿上次抓的包配上这次的 PASS 去做 golden dataset，下次哪个模型再犯同样的错误，反倒算它答对了。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">即便模型厂商拿到了当时的对话记录，到模型回答 PASS，这次对话就结束了。后来 QA 为什么把报告打回来，复测的结果怎么样，返工多占用了多少个设备小时，这些数据只有我们自己有。明天换一家模型厂商，我照样可以拿这份数据去测它的模型。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;">那几行 Python，今天删了，明天换个模型还可以再写一遍。上个月跑 E2E testing 的时候，如果没记下客户端触发埋点的时间，今天换个再好的模型也补不回那个时间戳。</p>
+<p style="margin:0 0 18px;text-align:justify;font-size:16px;line-height:1.78;color:#1f2937;"><strong style="font-weight:700;color:#111827;">企业在执行任务的过程中积累下来的数据，是企业的核心资产，也是我们相对于模型厂商的护城河。</strong> 模型厂商想要这些数据，就得亲自把我们经历过的事情再经历一遍。</p>
+
+    <section style="margin:34px 0 0;text-align:left;padding-top:18px;border-top:1px solid #e5e7eb;">
+      <p style="margin:0;text-align:left;font-size:14px;line-height:1.7;color:#6b7280;">原文链接：<a href="https://johnsonlee.io/2026/12/20/what-to-keep-after-a-model-upgrade/" style="color:#2563eb;text-decoration:none;border-bottom:1px solid rgba(37,99,235,0.35);">https://johnsonlee.io/2026/12/20/what-to-keep-after-a-model-upgrade/</a></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 433" width="660" height="433" xml:lang="en" role="img" aria-labelledby="title desc"><title id="title">Half a turn along the unit circle</title><desc id="desc">From one, move counterclockwise through i to minus one. The velocity arrows point up at one and left at i.</desc><defs><marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#18362e"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#116658"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#973e22"/></marker></defs><rect width="660" height="433" fill="#fbf9ef"/><g font-family="Helvetica Neue, PingFang SC, Arial, sans-serif">
+<line x1="110" y1="226" x2="567" y2="226" stroke="#18362e" stroke-width="2" marker-end="url(#ink)"/>
+<line x1="330" y1="288" x2="330" y2="27" stroke="#18362e" stroke-width="2" marker-end="url(#ink)"/>
+<text x="580" y="234" font-size="22" text-anchor="start" fill="#18362e" font-weight="400">Re</text>
+<text x="352" y="37" font-size="22" text-anchor="start" fill="#18362e" font-weight="400">Im</text>
+<circle cx="330" cy="226" r="141" fill="none" stroke="#c1c9be" stroke-width="2"/>
+<path d="M 471 226 A 141 141 0 0 0 189 226" fill="none" stroke="#116658" stroke-width="5"/>
+<path d="M 425 122 A 141 141 0 0 0 404 106" fill="none" stroke="#116658" stroke-width="4" marker-end="url(#green)"/>
+<line x1="471" y1="226" x2="471" y2="150" stroke="#973e22" stroke-width="4" marker-end="url(#orange)"/>
+<line x1="330" y1="85" x2="254" y2="85" stroke="#973e22" stroke-width="4" marker-end="url(#orange)"/>
+<circle cx="471" cy="226" r="6" fill="#116658"/>
+<circle cx="189" cy="226" r="6" fill="#116658"/>
+<circle cx="330" cy="85" r="6" fill="#116658"/>
+<text x="495" y="259" font-size="28" text-anchor="middle" fill="#18362e" font-weight="400">1</text>
+<text x="164" y="259" font-size="28" text-anchor="middle" fill="#18362e" font-weight="400">−1</text>
+<text x="344" y="75" font-size="27" text-anchor="start" fill="#18362e" font-weight="400">i</text>
+<text x="314" y="254" font-size="24" text-anchor="middle" fill="#18362e" font-weight="400">0</text>
+<text x="485" y="155" font-size="23" text-anchor="start" fill="#973e22" font-weight="400">Velocity</text>
+<text x="246" y="72" font-size="23" text-anchor="end" fill="#973e22" font-weight="400">Velocity</text>
+<text x="164" y="292" font-size="25" text-anchor="middle" fill="#18362e" font-weight="400">t = π</text>
+<text x="495" y="292" font-size="25" text-anchor="middle" fill="#18362e" font-weight="400">t = 0</text>
+<text x="330" y="408" font-size="23" text-anchor="middle" fill="#18362e" font-weight="400">Half the unit circle has arc length π</text></g></svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="362" viewBox="0 0 660 362" xml:lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">复平面上的倒数</title>
+<desc id="desc">实轴上二分之一与二互为倒数，四分之一与四互为倒数。虚数单位 i 标在虚轴上。</desc>
+<defs><marker id="ink" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#18362e"/></marker><marker id="ink-reverse" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10 0 L 0 5 L 10 10 Z" fill="#18362e"/></marker><marker id="green" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#116658"/></marker><marker id="green-reverse" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10 0 L 0 5 L 10 10 Z" fill="#116658"/></marker><marker id="orange" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#973e22"/></marker><marker id="orange-reverse" markerWidth="10" markerHeight="10" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10 0 L 0 5 L 10 10 Z" fill="#973e22"/></marker></defs>
+<rect width="660" height="362" fill="#fbf9ef"/>
+<g font-family="Helvetica Neue, PingFang SC, Arial, sans-serif">
+<path d="M42 208 L619 208" fill="none" stroke="#18362e" stroke-width="2" marker-end="url(#ink)"/>
+<path d="M116 315 L116 33" fill="none" stroke="#18362e" stroke-width="2" marker-end="url(#ink)"/>
+<text x="627" y="241" font-size="23" fill="#18362e" text-anchor="middle" font-weight="400">Re</text>
+<text x="89" y="46" font-size="23" fill="#18362e" text-anchor="middle" font-weight="400">Im</text>
+<text x="98" y="237" font-size="23" fill="#18362e" text-anchor="middle" font-weight="400">0</text>
+<circle cx="116" cy="208" r="3" fill="#18362e"/>
+<circle cx="116" cy="96" r="4" fill="#18362e"/>
+<text x="100" y="103" font-size="24" fill="#18362e" text-anchor="middle" font-weight="400">i</text>
+<circle cx="228" cy="208" r="4" fill="#18362e"/>
+<text x="228" y="240" font-size="23" fill="#18362e" text-anchor="middle" font-weight="400">1</text>
+<path d="M144 200 A210 128 0 0 1 564 200" stroke="#973e22" stroke-width="2.8" fill="none" marker-start="url(#orange-reverse)" marker-end="url(#orange)"/>
+<path d="M172 200 A84 64 0 0 1 340 200" stroke="#116658" stroke-width="2.8" fill="none" marker-start="url(#green-reverse)" marker-end="url(#green)"/>
+<circle cx="144" cy="208" r="5" fill="#973e22"/>
+<path d="M144 214 L144 244" fill="none" stroke="#973e22" stroke-width="1.4"/>
+<text x="144.0" y="269" font-size="23" fill="#973e22" text-anchor="middle" font-weight="400">1/4</text>
+<circle cx="172" cy="208" r="5" fill="#116658"/>
+<text x="172.0" y="240" font-size="23" fill="#116658" text-anchor="middle" font-weight="400">1/2</text>
+<circle cx="340" cy="208" r="5" fill="#116658"/>
+<text x="340" y="240" font-size="23" fill="#116658" text-anchor="middle" font-weight="400">2</text>
+<circle cx="564" cy="208" r="5" fill="#973e22"/>
+<text x="564" y="240" font-size="23" fill="#973e22" text-anchor="middle" font-weight="400">4</text>
+<text x="330" y="336" font-size="23" fill="#18362e" text-anchor="middle" font-weight="400">弧线两端互为倒数</text>
+</g></svg>
